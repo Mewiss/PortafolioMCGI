@@ -1,0 +1,29 @@
+---
+import { getInterfaceText, type Locale, type Project } from "../data/site";
+
+interface Props {
+  project: Project;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const text = getInterfaceText(lang);
+---
+
+<article class="project-card">
+  <div class="project-card-topline">
+    <span class="project-index" aria-hidden="true">{project.type === "ongoing" ? "↗" : "↘"}</span>
+    <span class:list={["status-tag", project.type === "ongoing" && "status-tag-active"]}>
+      {text.projectType[project.type]}
+    </span>
+  </div>
+  <p class="project-period">{project.period[lang]}</p>
+  <h3><a href={`/${lang}/projects/${project.slug}/`}>{project.title[lang]}</a></h3>
+  <p class="project-summary">{project.summary[lang]}</p>
+  <div class="tag-list" aria-label={text.methodsLabel}>
+    {project.methods.slice(0, 3).map((method) => <span class="tag">{method[lang]}</span>)}
+  </div>
+  <a class="text-link" href={`/${lang}/projects/${project.slug}/`}>
+    {lang === "es" ? "Explorar proyecto" : "Explore project"} <span aria-hidden="true">↗</span>
+  </a>
+</article>

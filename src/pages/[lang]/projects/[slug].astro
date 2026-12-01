@@ -1,0 +1,97 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { getInterfaceText, locales, projects, publications, type Locale, type Project } from "../../../data/site";
+
+interface Props {
+  lang: Locale;
+  project: Project;
+}
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    projects.map((project) => ({
+      params: { lang, slug: project.slug },
+      props: { lang, project },
+    })),
+  );
+}
+
+const { lang, project } = Astro.props;
+const text = getInterfaceText(lang);
+const relatedPublications = publications.filter((publication) => project.publicationIds.includes(publication.id));
+---
+
+<SiteLayout lang={lang} title={project.title[lang]} description={project.summary[lang]}>
+  <article class="project-detail section-shell">
+    <a class="back-link" href={`/${lang}/projects/`}>← {text.backToProjects}</a>
+    <header class="detail-heading">
+      <div class="project-card-topline">
+        <span class:list={["status-tag", project.type === "ongoing" && "status-tag-active"]}>{text.projectType[project.type]}</span>
+        <span class="project-period">{project.period[lang]}</span>
+      </div>
+      <h1>{project.title[lang]}</h1>
+      <p class="detail-summary">{project.summary[lang]}</p>
+      <div class="institution-row">
+        {project.institutions.map((institution) => <span class="tag">{institution}</span>)}
+      </div>
+    </header>
+
+    <div class="detail-grid">
+      <section class="detail-main">
+        <div class="detail-block">
+          <p class="eyebrow">{lang === "es" ? "CONTEXTO" : "CONTEXT"}</p>
+          <h2>{lang === "es" ? "El desafío" : "The challenge"}</h2>
+          <p>{project.challenge[lang]}</p>
+        </div>
+        <div class="detail-block">
+          <p class="eyebrow">{text.roleLabel.toUpperCase()}</p>
+          <h2>{lang === "es" ? "Mi contribución" : "My contribution"}</h2>
+          <p>{project.contribution[lang]}</p>
+        </div>
+        <div class="detail-block">
+          <p class="eyebrow">{text.relevanceLabel.toUpperCase()}</p>
+          <h2>{lang === "es" ? "Interacción y tecnología" : "Interaction and technology"}</h2>
+          <p>{project.relevance[lang]}</p>
+        </div>
+        <div class="detail-block">
+          <p class="eyebrow">{text.outcomeLabel.toUpperCase()}</p>
+          <h2>{lang === "es" ? "Resultado y estado" : "Outcome and status"}</h2>
+          <p>{project.outcome[lang]}</p>
+        </div>
+        {relatedPublications.length > 0 && (
+          <section class="detail-block related-publications">
+            <p class="eyebrow">{text.relatedWorkLabel.toUpperCase()}</p>
+            <ul>
+              {relatedPublications.map((publication) => (
+                <li>
+                  <a href={`/${lang}/publications/#${publication.id}`}>{publication.title}</a>
+                  <span>{publication.venue} · {publication.year}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </section>
+
+      <aside class="detail-aside">
+        <div class="media-note">
+          <span class="media-note-icon" aria-hidden="true">✳</span>
+          <p>{text.imagePending}</p>
+          <span class="media-description">{project.imageDescription[lang]}</span>
+        </div>
+        <div class="detail-block">
+          <p class="eyebrow">{text.methodsLabel.toUpperCase()}</p>
+          <ul class="method-list">
+            {project.methods.map((method) => <li>{method[lang]}</li>)}
+          </ul>
+        </div>
+        <div class="detail-block">
+          <p class="eyebrow">{text.locationLabel.toUpperCase()}</p>
+          <ul class="plain-list">
+            {project.institutions.map((institution) => <li>{institution}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</SiteLayout>

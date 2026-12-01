@@ -46,10 +46,17 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
 
 ## Estado actual del repositorio
 
-- No hay aplicación ni configuración de build/despliegue implementadas.
-- `README.md` solo contiene el título del repositorio.
-- Aún no se ha proporcionado el inventario real de proyectos, publicaciones,
-  cursos, centros, imágenes ni textos en inglés.
+- Hay una primera versión local en Astro con rutas ES/EN para inicio, proyectos,
+  publicaciones, docencia y contacto. El build estático está configurado.
+- Hay tres fichas reales en `docs/inventario/proyectos/`. Arcontinuo y Plantitas
+  autorizan publicar su contenido; POTIOC/INRIA queda excluido del sitio hasta
+  confirmar permisos.
+- El sitio contiene dos proyectos y las cuatro publicaciones asociadas a
+  Arcontinuo. Las traducciones al inglés son borradores y requieren revisión.
+- Faltan imágenes autorizadas. Docencia y sus materiales aún no tienen ficha.
+- Los tonos de la paleta y las fuentes de interfaz usados en el borrador son
+  provisionales; la identidad visual final sigue pendiente de confirmación.
+- No se ha configurado ni ejecutado el despliegue público.
 
 ## Recomendación técnica: Astro y traducciones
 
@@ -153,7 +160,7 @@ sin duplicar sus fichas en el inventario del proyecto.
 
 | Tema | Estado / siguiente decisión |
 | --- | --- |
-| Inventario real | Pendiente: proyectos, publicaciones, centros y contenido de docencia. La usuaria lo enviará más adelante; no reemplazarlo con proyectos ficticios. |
+| Inventario real | Hay tres fichas de proyectos. No se debe mostrar POTIOC/INRIA en el sitio hasta confirmar permisos; faltan las fichas de docencia y otros contenidos que se quieran incluir. |
 | Textos bilingües | Pendiente: entregar textos en español para traducir y revisar las versiones en inglés. |
 | Docencia y materiales públicos | Pendiente: entregar cursos, recursos públicos y los materiales que requieren solicitud. |
 | Identidad visual | Paleta, estilo y referencias definidas. Falta elegir tipografía final y tonos concretos. |
@@ -203,6 +210,8 @@ La primera versión no se considera lista para publicar hasta acordar y verifica
 - contenido real aprobado para cada sección, sin proyectos ficticios;
 - textos de todas las páginas en español e inglés, revisados y con selector de
   idioma funcional;
+- permiso confirmado para todo proyecto, publicación, nombre institucional y
+  recurso visual presentado públicamente;
 - perfil y enlaces de contacto/LinkedIn correctos, sin CV ni foto;
 - diseño responsive con navegación por teclado, foco visible, alto contraste y
   respeto a la preferencia de movimiento reducido;

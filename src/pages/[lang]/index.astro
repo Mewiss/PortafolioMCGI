@@ -1,0 +1,76 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getInterfaceText, locales, projects, type Locale } from "../../data/site";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const text = getInterfaceText(lang);
+const featuredProjects = projects;
+const institutions = [...new Set(projects.flatMap((project) => project.institutions))];
+---
+
+<SiteLayout lang={lang} title={text.homePageTitle} description={text.intro}>
+  <section class="hero section-shell">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>{lang === "es" ? "PORTAFOLIO / INVESTIGACIÓN + DISEÑO" : "PORTFOLIO / RESEARCH + DESIGN"}</p>
+      <h1>Marie González<br /><span>Inostroza</span></h1>
+      <p class="hero-role">{text.role}</p>
+      <p class="hero-bio">{text.bio}</p>
+      <p class="hero-intro">{text.intro}</p>
+      <div class="button-row">
+        <a class="button button-primary" href={`/${lang}/projects/`}>{text.nav.projects} <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href={`/${lang}/publications/`}>{text.nav.publications}</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit-core"><span>HCI</span><span>↗</span></div>
+      <span class="art-label art-label-top">SIGNAL / INTERACTION</span>
+      <span class="art-label art-label-bottom">HUMAN-CENTRED SYSTEMS</span>
+    </div>
+    <div class="hero-index"><span>01</span><span>—</span><span>02</span></div>
+  </section>
+
+  <section class="focus-strip section-shell" aria-label={lang === "es" ? "Áreas de enfoque" : "Focus areas"}>
+    <span>{lang === "es" ? "ENFOQUE" : "FOCUS"}</span>
+    <p>Human-Computer Interaction</p>
+    <p>Computer Vision</p>
+    <p>Embedded Systems</p>
+    <p>Edge AI</p>
+  </section>
+
+  <section class="content-section section-shell" id="projects">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">01 / {text.nav.projects}</p>
+        <h2>{text.projectsHeading}</h2>
+        <p class="section-intro">{text.projectsIntro}</p>
+      </div>
+      <a class="text-link section-action" href={`/${lang}/projects/`}>{text.allProjects} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="project-grid">
+      {featuredProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="collaborators section-shell">
+    <p class="eyebrow">02 / {text.locationLabel}</p>
+    <div class="collaborator-list">
+      {institutions.map((institution) => <span>{institution}</span>)}
+    </div>
+  </section>
+
+  <section class="contact-banner section-shell">
+    <div>
+      <p class="eyebrow">03 / {text.nav.contact}</p>
+      <h2>{text.contactHeading}</h2>
+      <p>{text.contactIntro}</p>
+    </div>
+    <a class="button button-primary" href={`/${lang}/contact/`}>{text.nav.contact} <span aria-hidden="true">↗</span></a>
+  </section>
+</SiteLayout>
