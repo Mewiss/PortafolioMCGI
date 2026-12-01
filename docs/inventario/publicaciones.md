@@ -10,7 +10,11 @@ publications:
       en: "Journal article"
     url: "https://doi.org/10.1162/comj_a_00673"
     projectSlug: "deteccion-gestual-fpga-instrumentos-musicales"
-    image: null
+    image:
+      src: "/media/publications/cmj-2023/cover.jpg"
+      alt:
+        es: "Imagen de prueba: dispositivos electrónicos y tecnología retro."
+        en: "Test image: electronic devices and retro technology."
     featuredFigures: []
 
   - id: icmc-2019

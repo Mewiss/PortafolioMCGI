@@ -51,11 +51,18 @@ const relatedPublications = publications.filter((publication) => publication.pro
   </section>
 
   <aside class="detail-aside">
-    <div class="media-note">
-      <span class="media-note-icon" aria-hidden="true">✳</span>
-      <p>{text.imagePending}</p>
-      <span class="media-description">{project.imageDescription[lang]}</span>
-    </div>
+    {project.image ? (
+      <figure class="project-detail-media">
+        <img src={getSitePath(project.image.src)} alt={project.image.alt[lang]} loading="lazy" decoding="async" />
+        <figcaption>{project.imageDescription[lang]}</figcaption>
+      </figure>
+    ) : (
+      <div class="media-note">
+        <span class="media-note-icon" aria-hidden="true">✳</span>
+        <p>{text.imagePending}</p>
+        <span class="media-description">{project.imageDescription[lang]}</span>
+      </div>
+    )}
     <div class="detail-block">
       <p class="eyebrow">{text.methodsLabel.toUpperCase()}</p>
       <ul class="method-list">

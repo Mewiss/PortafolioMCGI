@@ -132,6 +132,10 @@ export interface Project {
   relevance: LocalizedText;
   institutions: string[];
   imageDescription: LocalizedText;
+  image?: {
+    src: string;
+    alt: LocalizedText;
+  };
 }
 
 export const projects: Project[] = [
@@ -175,6 +179,13 @@ export const projects: Project[] = [
       es: "Diagrama de flujo del sistema de detección de dedos en FPGA y mapeo gestual.",
       en: "Flow diagram of the FPGA finger-detection system and gesture mapping.",
     },
+    image: {
+      src: "/media/projects/deteccion-gestual-fpga-instrumentos-musicales/cover.jpg",
+      alt: {
+        es: "Imagen de prueba: placa electrónica y circuitos.",
+        en: "Test image: electronic board and circuits.",
+      },
+    },
   },
   {
     slug: "plantitas-edge-ai-telemetria",
@@ -216,6 +227,13 @@ export const projects: Project[] = [
       es: "Diagrama de arquitectura de Plantitas con sensores, microcontrolador, backend y panel de estado.",
       en: "Plantitas system-architecture diagram showing sensors, microcontroller, backend, and status dashboard.",
     },
+    image: {
+      src: "/media/projects/plantitas-edge-ai-telemetria/cover.jpg",
+      alt: {
+        es: "Imagen de prueba: plantas y jardinería.",
+        en: "Test image: plants and gardening.",
+      },
+    },
   },
   {
     slug: "vision-embebida-raspberry-pi-robotica-larc",
@@ -255,6 +273,13 @@ export const projects: Project[] = [
     imageDescription: {
       es: "Prototipo de robot autónomo con cámara y placa Raspberry Pi desarrollado para la competencia LARC.",
       en: "Autonomous robot prototype with a camera and Raspberry Pi board, developed for the LARC competition.",
+    },
+    image: {
+      src: "/media/projects/vision-embebida-raspberry-pi-robotica-larc/cover.jpg",
+      alt: {
+        es: "Imagen de prueba: robot humanoide.",
+        en: "Test image: humanoid robot.",
+      },
     },
   },
 ];

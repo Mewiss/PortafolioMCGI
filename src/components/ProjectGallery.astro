@@ -23,8 +23,14 @@ const text = getInterfaceText(lang);
         aria-controls={dialogId}
       >
         <span class="gallery-media" aria-hidden="true">
-          <span class="gallery-media-mark">✳</span>
-          <span class="gallery-media-label">{text.imagePending}</span>
+          {project.image ? (
+            <img class="gallery-media-image" src={getSitePath(project.image.src)} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <>
+              <span class="gallery-media-mark">✳</span>
+              <span class="gallery-media-label">{text.imagePending}</span>
+            </>
+          )}
         </span>
         <span class="gallery-card-content">
           <span class="gallery-card-meta">
