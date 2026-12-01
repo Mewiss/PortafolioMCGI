@@ -262,3 +262,8 @@ export const projects: Project[] = [
 export function getInterfaceText(locale: Locale) {
   return interfaceText[locale];
 }
+
+export function getSitePath(path: string) {
+  const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
+  return `${basePath}/${path.replace(/^\/+/, "")}`;
+}

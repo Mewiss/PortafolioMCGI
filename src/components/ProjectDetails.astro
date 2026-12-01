@@ -1,6 +1,6 @@
 ---
 import { getPublications } from "../data/publications";
-import { getInterfaceText, type Locale, type Project } from "../data/site";
+import { getInterfaceText, getSitePath, type Locale, type Project } from "../data/site";
 
 interface Props {
   project: Project;
@@ -41,7 +41,7 @@ const relatedPublications = publications.filter((publication) => publication.pro
         <ul>
           {relatedPublications.map((publication) => (
             <li>
-              <a href={`/${lang}/publications/#${publication.id}`}>{publication.title}</a>
+              <a href={getSitePath(`/${lang}/publications/#${publication.id}`)}>{publication.title}</a>
               <span>{publication.venue} · {publication.year}</span>
             </li>
           ))}

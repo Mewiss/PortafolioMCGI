@@ -1,5 +1,5 @@
 ---
-import { getInterfaceText, type Locale, type Project } from "../data/site";
+import { getInterfaceText, getSitePath, type Locale, type Project } from "../data/site";
 
 interface Props {
   project: Project;
@@ -19,14 +19,14 @@ const text = getInterfaceText(lang);
     </span>
   </div>
   <p class="project-period">{project.period[lang]}</p>
-  <h3><a href={`/${lang}/projects/${project.slug}/`}>{project.title[lang]}</a></h3>
+  <h3><a href={getSitePath(`/${lang}/projects/${project.slug}/`)}>{project.title[lang]}</a></h3>
   <p class="project-summary">{project.summary[lang]}</p>
   {!compact && (
     <div class="tag-list" aria-label={text.methodsLabel}>
       {project.methods.slice(0, 3).map((method) => <span class="tag">{method[lang]}</span>)}
     </div>
   )}
-  <a class="text-link" href={`/${lang}/projects/${project.slug}/`}>
+  <a class="text-link" href={getSitePath(`/${lang}/projects/${project.slug}/`)}>
     {lang === "es" ? "Explorar proyecto" : "Explore project"} <span aria-hidden="true">↗</span>
   </a>
 </article>

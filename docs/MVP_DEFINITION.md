@@ -42,8 +42,9 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   El archivo contiene todas las fichas, cada una con un enlace, una imagen
   principal opcional mientras se preparan los recursos y figuras destacadas con
   texto alternativo y pies bilingües. Solo se publicarán imágenes autorizadas.
-- **Publicación:** GitHub Pages público en `https://mewiss.github.io/`. Para
-  publicar en esa URL, el repositorio del sitio deberá llamarse `mewiss.github.io`.
+- **Publicación:** GitHub Pages público en
+  `https://mewiss.github.io/PortafolioMCGI/`, manteniendo el nombre actual del
+  repositorio y configurando el prefijo `/PortafolioMCGI`.
 - **Stack y traducciones:** Astro aprobado. Los textos ES/EN se mantendrán en el
   repositorio y tendrán revisión humana; no se integrará inicialmente un servicio
   externo de traducción.
@@ -70,7 +71,10 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
 - Faltan imágenes autorizadas. Docencia y sus materiales aún no tienen ficha.
 - Los tonos de la paleta y las fuentes de interfaz usados en el borrador son
   provisionales; la identidad visual final sigue pendiente de confirmación.
-- No se ha configurado ni ejecutado el despliegue público.
+- Se eligió mantener el repositorio `PortafolioMCGI` y usar su URL de proyecto
+  de GitHub Pages. El workflow de Actions ya está preparado; Pages aún publica
+  desde la rama `main` y debe cambiarse a la fuente GitHub Actions antes del
+  primer despliegue.
 
 ## Recomendación técnica: Astro y traducciones
 
@@ -109,16 +113,16 @@ y traducción revisada por una persona, sin servicio externo.
 
 - **URL del proyecto actual:** `https://mewiss.github.io/PortafolioMCGI/`.
   No requiere comprar un dominio, aunque conserva el nombre de usuario y del
-  repositorio en la URL.
+  repositorio en la URL. **Esta es la opción elegida.**
 - **URL de sitio de usuario:** `https://mewiss.github.io/`. Para GitHub Pages,
   requiere publicar desde un repositorio llamado `mewiss.github.io` asociado a
-  esa cuenta. **Esta es la opción elegida.**
+  esa cuenta.
 - **Dominio propio:** por ejemplo, `mariegonzalezinostroza.com` si está
   disponible. Requiere registrar/comprar el dominio y configurar DNS y GitHub
   Pages; la URL es más personalizada y tiene costo de registro/renovación.
 
-La URL elegida queda confirmada; antes de desplegar habrá que renombrar el
-repositorio o configurar el sitio para publicarse desde `mewiss.github.io`.
+La URL del proyecto quedó confirmada. El sitio usa `/PortafolioMCGI` como base
+para que la navegación funcione bajo el nombre actual del repositorio.
 
 ## Formato del inventario de proyectos
 
@@ -191,7 +195,7 @@ ficticios ni imágenes cuya reutilización pública no esté autorizada.
 | Textos bilingües | Pendiente: entregar textos en español para traducir y revisar las versiones en inglés. |
 | Docencia y materiales públicos | Pendiente: entregar cursos, recursos públicos y los materiales que requieren solicitud. |
 | Identidad visual | Paleta, estilo y referencias definidas. Falta elegir tipografía final y tonos concretos. |
-| Repositorio de publicación | URL elegida: `https://mewiss.github.io/`; la publicación requiere un repositorio llamado `mewiss.github.io`. Falta decidir el cambio de nombre/migración del repositorio actual al preparar el despliegue. |
+| Repositorio de publicación | URL elegida: `https://mewiss.github.io/PortafolioMCGI/`; se conserva el repositorio actual. Falta cambiar la fuente de Pages a GitHub Actions y ejecutar el primer despliegue. |
 | Privacidad | Botón por correo aprobado. Los apuntes de sistemas digitales y electrónica digital requieren solicitud; falta confirmar si también se restringirá código fuente específico. |
 
 ## Comparativa tipográfica inicial
@@ -223,10 +227,7 @@ orienta la interacción, no implica copiar contenido, código ni recursos visual
    para acentos, o prefieres una sola tipografía?
 2. ¿Quieres que se restrinja también algún código fuente de clases, además de
    los apuntes de sistemas digitales y electrónica digital?
-3. Al preparar el despliegue de `https://mewiss.github.io/`, confirma si se puede
-   renombrar el repositorio actual a `mewiss.github.io` o si prefieres crear ese
-   repositorio y migrar allí el sitio.
-4. Cuando tengas el inventario, incluye proyectos reales, publicaciones,
+3. Cuando tengas el inventario, incluye proyectos reales, publicaciones,
    centros y cursos/materiales de docencia; si es posible, indica idioma fuente,
    enlaces, recursos visuales y restricciones de publicación.
 
@@ -246,7 +247,7 @@ La primera versión no se considera lista para publicar hasta acordar y verifica
   hover como por teclado y toque;
 - materiales privados fuera del despliegue público y botón de solicitud por
   correo funcional;
-- build reproducible y despliegue en `https://mewiss.github.io/` con
+- build reproducible y despliegue en `https://mewiss.github.io/PortafolioMCGI/` con
   configuración de URL/base path correcta;
 - ausencia de enlaces rotos en navegación y relaciones de contenido.
 

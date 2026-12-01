@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import ProjectDetails from "../../../components/ProjectDetails.astro";
-import { getInterfaceText, locales, projects, type Locale, type Project } from "../../../data/site";
+import { getInterfaceText, getSitePath, locales, projects, type Locale, type Project } from "../../../data/site";
 
 interface Props {
   lang: Locale;
@@ -23,7 +23,7 @@ const text = getInterfaceText(lang);
 
 <SiteLayout lang={lang} title={project.title[lang]} description={project.summary[lang]}>
   <article class="project-detail section-shell">
-    <a class="back-link" href={`/${lang}/projects/`}>← {text.backToProjects}</a>
+    <a class="back-link" href={getSitePath(`/${lang}/projects/`)}>← {text.backToProjects}</a>
     <header class="detail-heading">
       <div class="project-card-topline">
         <span class:list={["status-tag", project.type === "ongoing" && "status-tag-active"]}>{text.projectType[project.type]}</span>

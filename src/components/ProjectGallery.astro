@@ -1,6 +1,6 @@
 ---
 import ProjectDetails from "./ProjectDetails.astro";
-import { getInterfaceText, type Locale, type Project } from "../data/site";
+import { getInterfaceText, getSitePath, type Locale, type Project } from "../data/site";
 
 interface Props {
   projects: Project[];
@@ -17,7 +17,7 @@ const text = getInterfaceText(lang);
     return (
       <a
         class="gallery-card"
-        href={`/${lang}/projects/${project.slug}/`}
+        href={getSitePath(`/${lang}/projects/${project.slug}/`)}
         data-dialog-target={dialogId}
         aria-haspopup="dialog"
         aria-controls={dialogId}
@@ -71,7 +71,7 @@ const text = getInterfaceText(lang);
         <h2 class="project-dialog-title" id={titleId}>{project.title[lang]}</h2>
         <p class="project-dialog-summary" id={summaryId}>{project.summary[lang]}</p>
         <ProjectDetails project={project} lang={lang} />
-        <a class="project-dialog-link" href={`/${lang}/projects/${project.slug}/`}>
+        <a class="project-dialog-link" href={getSitePath(`/${lang}/projects/${project.slug}/`)}>
           {text.fullProjectPage} <span aria-hidden="true">↗</span>
         </a>
       </div>

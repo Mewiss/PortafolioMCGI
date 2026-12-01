@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { getSitePath } from "../data/site";
 ---
 
 <!doctype html>
@@ -16,8 +17,8 @@ import "../styles/global.css";
       <h1>Marie González Inostroza</h1>
       <p>Selecciona un idioma para continuar / Choose a language to continue</p>
       <div class="language-options">
-        <a class="button button-primary" href="/es/">Español <span aria-hidden="true">↗</span></a>
-        <a class="button button-secondary" href="/en/" lang="en">English <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href={getSitePath("/es/")}>Español <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href={getSitePath("/en/")} lang="en">English <span aria-hidden="true">↗</span></a>
       </div>
     </main>
   </body>
