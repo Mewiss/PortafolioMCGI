@@ -99,6 +99,56 @@ y traducción revisada por una persona, sin servicio externo.
 La URL elegida queda confirmada; antes de desplegar habrá que renombrar el
 repositorio o configurar el sitio para publicarse desde `mewiss.github.io`.
 
+## Formato del inventario de proyectos
+
+Completar una ficha por proyecto real. Se puede copiar esta plantilla y
+guardarla en `docs/inventario/proyectos/` con un archivo por proyecto, usando
+el slug como nombre (por ejemplo, `slug-del-proyecto.md`). No hace falta
+preparar archivos en el formato del sitio.
+Los campos marcados **Obligatorio** son necesarios para publicar la ficha. Si
+un dato no está disponible, escribir `Pendiente` en vez de inferirlo. No incluir
+material confidencial en la ficha ni adjuntarlo al inventario.
+
+```text
+IDENTIFICACIÓN
+- Slug sugerido (corto, sin espacios):                         [Obligatorio]
+- Título original:                                              [Obligatorio]
+- Título en español, si es distinto:
+- Título en inglés, si está disponible:
+- Periodo o año:
+- Tipo: investigación / desarrollo / en curso                  [Obligatorio]
+
+DESCRIPCIÓN Y CONTRIBUCIÓN
+- Resumen en español (2–4 frases):                              [Obligatorio]
+- Resumen en inglés (2–4 frases; puede quedar Pendiente):
+- Problema o necesidad que aborda:
+- Mi rol y contribuciones concretas:                            [Obligatorio]
+- Métodos, tecnologías o herramientas relevantes:
+- Resultado o estado actual (sin publicar resultados no aprobados):
+- Relevancia para HCI, procesamiento de señales, sistemas embebidos
+  o Edge AI, si corresponde:
+
+RELACIONES Y ENLACES
+- Centro(s), institución(es) o colaborador(es) que se pueden nombrar:
+- Publicación(es) relacionadas (título y DOI/URL, si corresponde):
+- Repositorio, demo o sitio público:
+
+IMÁGENES Y PERMISOS
+- Imagen(es) disponibles (nombre/URL y qué muestra cada una):
+- Texto alternativo breve para cada imagen:
+- Crédito o autoría, si corresponde:
+- ¿Tengo permiso para publicar estas imágenes y el contenido del proyecto?
+  sí / no / por confirmar                                        [Obligatorio]
+- ¿Hay información, código o material que deba mantenerse privado?
+  no / sí (describir qué debe excluirse) / por confirmar          [Obligatorio]
+```
+
+La ficha puede enviarse con las traducciones pendientes; antes de publicar,
+cada proyecto debe tener título y resumen revisados en español e inglés, y
+permiso confirmado para todo el contenido y los recursos visuales publicados.
+Los enlaces a centros y publicaciones se usarán para relacionar las secciones,
+sin duplicar sus fichas en el inventario del proyecto.
+
 ## Decisiones pendientes
 
 | Tema | Estado / siguiente decisión |
