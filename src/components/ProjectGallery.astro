@@ -1,0 +1,112 @@
+---
+import ProjectDetails from "./ProjectDetails.astro";
+import { getInterfaceText, type Locale, type Project } from "../data/site";
+
+interface Props {
+  projects: Project[];
+  lang: Locale;
+}
+
+const { projects, lang } = Astro.props;
+const text = getInterfaceText(lang);
+---
+
+<div class="project-gallery" data-project-gallery>
+  {projects.map((project) => {
+    const dialogId = `project-dialog-${project.slug}`;
+    return (
+      <a
+        class="gallery-card"
+        href={`/${lang}/projects/${project.slug}/`}
+        data-dialog-target={dialogId}
+        aria-haspopup="dialog"
+        aria-controls={dialogId}
+      >
+        <span class="gallery-media" aria-hidden="true">
+          <span class="gallery-media-mark">✳</span>
+          <span class="gallery-media-label">{text.imagePending}</span>
+        </span>
+        <span class="gallery-card-content">
+          <span class="gallery-card-meta">
+            <span class:list={["status-tag", project.type === "ongoing" && "status-tag-active"]}>
+              {text.projectType[project.type]}
+            </span>
+            <span class="project-period">{project.period[lang]}</span>
+          </span>
+          <span class="gallery-card-title">{project.title[lang]}</span>
+          <span class="gallery-card-summary">{project.summary[lang]}</span>
+          <span class="gallery-card-action">{text.openProjectDetails} <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+    );
+  })}
+</div>
+
+{projects.map((project) => {
+  const dialogId = `project-dialog-${project.slug}`;
+  const titleId = `${dialogId}-title`;
+  const summaryId = `${dialogId}-summary`;
+  return (
+    <dialog
+      class="project-dialog"
+      id={dialogId}
+      aria-labelledby={titleId}
+      aria-describedby={summaryId}
+      data-project-dialog
+    >
+      <div class="project-dialog-content">
+        <header class="project-dialog-header">
+          <div class="project-dialog-meta">
+            <span class:list={["status-tag", project.type === "ongoing" && "status-tag-active"]}>
+              {text.projectType[project.type]}
+            </span>
+            <span class="project-period">{project.period[lang]}</span>
+          </div>
+          <form method="dialog">
+            <button class="project-dialog-close" type="submit" aria-label={text.closeProjectDetails} autofocus>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </header>
+        <h2 class="project-dialog-title" id={titleId}>{project.title[lang]}</h2>
+        <p class="project-dialog-summary" id={summaryId}>{project.summary[lang]}</p>
+        <ProjectDetails project={project} lang={lang} />
+        <a class="project-dialog-link" href={`/${lang}/projects/${project.slug}/`}>
+          {text.fullProjectPage} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </dialog>
+  );
+})}
+
+<script>
+  const gallery = document.querySelector<HTMLElement>("[data-project-gallery]");
+
+  gallery?.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const trigger = event.target.closest<HTMLAnchorElement>("[data-dialog-target]");
+    if (
+      !trigger ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
+
+    const dialogId = trigger.dataset.dialogTarget;
+    const dialog = dialogId ? document.getElementById(dialogId) : null;
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    event.preventDefault();
+    dialog.showModal();
+  });
+
+  document.querySelectorAll<HTMLDialogElement>("[data-project-dialog]").forEach((dialog) => {
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

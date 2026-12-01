@@ -28,9 +28,12 @@ export const interfaceText: Record<
     relevanceLabel: string;
     relatedWorkLabel: string;
     imagePending: string;
+    openProjectDetails: string;
+    closeProjectDetails: string;
+    fullProjectPage: string;
     englishDraft: string;
     backToProjects: string;
-    projectType: { research: string; ongoing: string };
+    projectType: { research: string; development: string; ongoing: string };
     homePageTitle: string;
     projectsPageTitle: string;
     publicationsPageTitle: string;
@@ -63,9 +66,12 @@ export const interfaceText: Record<
     relevanceLabel: "Enfoque HCI y técnico",
     relatedWorkLabel: "Publicaciones asociadas",
     imagePending: "Imagen del proyecto pendiente de incorporar.",
+    openProjectDetails: "Ver detalles del proyecto",
+    closeProjectDetails: "Cerrar detalles del proyecto",
+    fullProjectPage: "Abrir ficha completa",
     englishDraft: "",
     backToProjects: "Volver a proyectos",
-    projectType: { research: "Investigación", ongoing: "En curso" },
+    projectType: { research: "Investigación", development: "Desarrollo", ongoing: "En curso" },
     homePageTitle: "Portafolio académico y técnico",
     projectsPageTitle: "Proyectos",
     publicationsPageTitle: "Publicaciones",
@@ -97,9 +103,12 @@ export const interfaceText: Record<
     relevanceLabel: "HCI and technical focus",
     relatedWorkLabel: "Related publications",
     imagePending: "Project image to be added.",
+    openProjectDetails: "View project details",
+    closeProjectDetails: "Close project details",
+    fullProjectPage: "Open full project page",
     englishDraft: "English copy is a draft and needs review before publication.",
     backToProjects: "Back to projects",
-    projectType: { research: "Research", ongoing: "Ongoing" },
+    projectType: { research: "Research", development: "Development", ongoing: "Ongoing" },
     homePageTitle: "Academic and technical portfolio",
     projectsPageTitle: "Projects",
     publicationsPageTitle: "Publications",
@@ -114,7 +123,7 @@ export interface Project {
   slug: string;
   title: LocalizedText;
   period: LocalizedText;
-  type: "research" | "ongoing";
+  type: "research" | "development" | "ongoing";
   summary: LocalizedText;
   challenge: LocalizedText;
   contribution: LocalizedText;
@@ -123,7 +132,6 @@ export interface Project {
   relevance: LocalizedText;
   institutions: string[];
   imageDescription: LocalizedText;
-  publicationIds: string[];
 }
 
 export const projects: Project[] = [
@@ -167,7 +175,6 @@ export const projects: Project[] = [
       es: "Diagrama de flujo del sistema de detección de dedos en FPGA y mapeo gestual.",
       en: "Flow diagram of the FPGA finger-detection system and gesture mapping.",
     },
-    publicationIds: ["cmj-2024", "nime-2018", "icmc-2017", "msc-thesis-2018"],
   },
   {
     slug: "plantitas-edge-ai-telemetria",
@@ -209,56 +216,46 @@ export const projects: Project[] = [
       es: "Diagrama de arquitectura de Plantitas con sensores, microcontrolador, backend y panel de estado.",
       en: "Plantitas system-architecture diagram showing sensors, microcontroller, backend, and status dashboard.",
     },
-    publicationIds: [],
-  },
-];
-
-export interface Publication {
-  id: string;
-  title: string;
-  authors: string;
-  venue: string;
-  year: string;
-  kind: { es: string; en: string };
-  projectSlug: string;
-}
-
-export const publications: Publication[] = [
-  {
-    id: "cmj-2024",
-    title: "A fuzzy gestural AI for expressive interactivity in multi-touch DMIs based on Laban's descriptors",
-    authors: "González-Inostroza, M. & Cadiz, R.",
-    venue: "Computer Music Journal",
-    year: "2024",
-    kind: { es: "Artículo", en: "Journal article" },
-    projectSlug: "deteccion-gestual-fpga-instrumentos-musicales",
   },
   {
-    id: "nime-2018",
-    title: "Fuzzy Logic Control Toolkit 2.0: composing and synthesis by fuzzification",
-    authors: "Cadiz, R. & González-Inostroza, M.",
-    venue: "Proceedings of NIME",
-    year: "2018",
-    kind: { es: "Actas de conferencia", en: "Conference proceedings" },
-    projectSlug: "deteccion-gestual-fpga-instrumentos-musicales",
-  },
-  {
-    id: "msc-thesis-2018",
-    title: "Design of a mapping strategy for computer sound synthesis in multi-touch surfaces based on gesture recognition",
-    authors: "González-Inostroza, M.",
-    venue: "Pontificia Universidad Católica de Chile",
-    year: "2018",
-    kind: { es: "Tesis de Magíster", en: "MSc thesis" },
-    projectSlug: "deteccion-gestual-fpga-instrumentos-musicales",
-  },
-  {
-    id: "icmc-2017",
-    title: "Understanding Interaction in musical multi-touch surfaces",
-    authors: "González-Inostroza, M., Sylleros, A. & Cadiz, R.F.",
-    venue: "Proceedings of ICMC",
-    year: "2017",
-    kind: { es: "Actas de conferencia", en: "Conference proceedings" },
-    projectSlug: "deteccion-gestual-fpga-instrumentos-musicales",
+    slug: "vision-embebida-raspberry-pi-robotica-larc",
+    title: {
+      es: "Sistema embebido de visión por computador para robótica autónoma (LARC)",
+      en: "Embedded Raspberry Pi Computer Vision System for Autonomous Robotics (LARC)",
+    },
+    period: { es: "2016", en: "2016" },
+    type: "development",
+    summary: {
+      es: "Sistema embebido de visión por computador implementado en C++ sobre Raspberry Pi para la percepción y navegación de robots autónomos en tiempo real. Realiza detección de patrones y análisis de escena bajo restricciones de cómputo y consumo energético. Obtuvo el tercer lugar en la Categoría Abierta del Latin American Robotics Contest (LARC), en Brasil.",
+      en: "Embedded computer vision system implemented in C++ on a Raspberry Pi platform for real-time perception and navigation in autonomous robotics. The module performs pattern detection and scene analysis directly on onboard hardware under strict compute and power constraints. It placed third in the Open Category at the Latin American Robotics Contest (LARC) in Brazil.",
+    },
+    challenge: {
+      es: "Dotar a un robot autónomo de percepción visual en tiempo real sin depender de servidores externos, realizando detección de patrones y análisis de escena directamente en hardware embebido de recursos limitados.",
+      en: "Enable real-time visual perception on an autonomous robot without relying on external servers, performing pattern detection and scene analysis directly on resource-constrained embedded hardware.",
+    },
+    contribution: {
+      es: "Desarrolladora del sistema de visión embarcado y líder del equipo de robótica ICARO (PUC). Implementé en C++ algoritmos de análisis de escena y detección de patrones en Raspberry Pi para operación en tiempo real; también gestioné financiamiento, donaciones y logística de competencia.",
+      en: "Developer of the onboard vision system and team lead for the ICARO robotics team (PUC). I implemented C++ scene-analysis and pattern-detection algorithms on Raspberry Pi for real-time operation, and managed funding, donations, and competition logistics.",
+    },
+    methods: [
+      { es: "C++ y OpenCV", en: "C++ and OpenCV" },
+      { es: "Linux embebido y Raspberry Pi", en: "Embedded Linux and Raspberry Pi" },
+      { es: "Procesamiento de imágenes en tiempo real", en: "Real-time image processing" },
+      { es: "Robótica autónoma", en: "Autonomous robotics" },
+    ],
+    outcome: {
+      es: "Proyecto finalizado; obtuvo el tercer lugar en la Categoría Abierta del Latin American Robotics Contest (LARC), Brasil (2016).",
+      en: "Completed project; placed third in the Open Category at the Latin American Robotics Contest (LARC), Brazil (2016).",
+    },
+    relevance: {
+      es: "Demuestra procesamiento visual en tiempo real directamente en hardware embebido para navegación robótica. Aporta experiencia en percepción visual bajo restricciones de cómputo y energía.",
+      en: "Demonstrates real-time visual processing directly on embedded hardware for robotic navigation, with experience in visual perception under compute and energy constraints.",
+    },
+    institutions: ["Grupo ICARO (PUC)", "Pontificia Universidad Católica de Chile"],
+    imageDescription: {
+      es: "Prototipo de robot autónomo con cámara y placa Raspberry Pi desarrollado para la competencia LARC.",
+      en: "Autonomous robot prototype with a camera and Raspberry Pi board, developed for the LARC competition.",
+    },
   },
 ];
 

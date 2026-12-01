@@ -1,0 +1,72 @@
+---
+import { getPublications } from "../data/publications";
+import { getInterfaceText, type Locale, type Project } from "../data/site";
+
+interface Props {
+  project: Project;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const text = getInterfaceText(lang);
+const publications = await getPublications();
+const relatedPublications = publications.filter((publication) => publication.projectSlug === project.slug);
+---
+
+<div class="detail-grid">
+  <section class="detail-main">
+    <div class="detail-block">
+      <p class="eyebrow">{lang === "es" ? "CONTEXTO" : "CONTEXT"}</p>
+      <h2>{lang === "es" ? "El desafío" : "The challenge"}</h2>
+      <p>{project.challenge[lang]}</p>
+    </div>
+    <div class="detail-block">
+      <p class="eyebrow">{text.roleLabel.toUpperCase()}</p>
+      <h2>{lang === "es" ? "Mi contribución" : "My contribution"}</h2>
+      <p>{project.contribution[lang]}</p>
+    </div>
+    <div class="detail-block">
+      <p class="eyebrow">{text.relevanceLabel.toUpperCase()}</p>
+      <h2>{lang === "es" ? "Interacción y tecnología" : "Interaction and technology"}</h2>
+      <p>{project.relevance[lang]}</p>
+    </div>
+    <div class="detail-block">
+      <p class="eyebrow">{text.outcomeLabel.toUpperCase()}</p>
+      <h2>{lang === "es" ? "Resultado y estado" : "Outcome and status"}</h2>
+      <p>{project.outcome[lang]}</p>
+    </div>
+    {relatedPublications.length > 0 && (
+      <section class="detail-block related-publications">
+        <p class="eyebrow">{text.relatedWorkLabel.toUpperCase()}</p>
+        <ul>
+          {relatedPublications.map((publication) => (
+            <li>
+              <a href={`/${lang}/publications/#${publication.id}`}>{publication.title}</a>
+              <span>{publication.venue} · {publication.year}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </section>
+
+  <aside class="detail-aside">
+    <div class="media-note">
+      <span class="media-note-icon" aria-hidden="true">✳</span>
+      <p>{text.imagePending}</p>
+      <span class="media-description">{project.imageDescription[lang]}</span>
+    </div>
+    <div class="detail-block">
+      <p class="eyebrow">{text.methodsLabel.toUpperCase()}</p>
+      <ul class="method-list">
+        {project.methods.map((method) => <li>{method[lang]}</li>)}
+      </ul>
+    </div>
+    <div class="detail-block">
+      <p class="eyebrow">{text.locationLabel.toUpperCase()}</p>
+      <ul class="plain-list">
+        {project.institutions.map((institution) => <li>{institution}</li>)}
+      </ul>
+    </div>
+  </aside>
+</div>

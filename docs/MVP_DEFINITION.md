@@ -31,6 +31,17 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   también debe funcionar con teclado y en pantallas táctiles.
 - **Accesibilidad:** se aprobaron diseño responsive, navegación por teclado,
   foco visible, alto contraste y respeto a la preferencia de movimiento reducido.
+- **Inicio:** mantener perfil, áreas de enfoque, proyectos destacados,
+  instituciones y contacto visibles en una sola vista de escritorio de
+  1366×768 o mayor; en móvil se permite desplazamiento vertical.
+- **Proyectos:** mostrar los proyectos publicables en una galería. Al seleccionar
+  una tarjeta, abrir los detalles en un diálogo amplio, accesible por teclado y
+  táctil, con opción para visitar la ficha dedicada.
+- **Publicaciones:** mantener una ficha Markdown por publicación en
+  `docs/inventario/publicaciones.md` como fuente directa de la página del sitio.
+  El archivo contiene todas las fichas, cada una con un enlace, una imagen
+  principal opcional mientras se preparan los recursos y figuras destacadas con
+  texto alternativo y pies bilingües. Solo se publicarán imágenes autorizadas.
 - **Publicación:** GitHub Pages público en `https://mewiss.github.io/`. Para
   publicar en esa URL, el repositorio del sitio deberá llamarse `mewiss.github.io`.
 - **Stack y traducciones:** Astro aprobado. Los textos ES/EN se mantendrán en el
@@ -48,11 +59,14 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
 
 - Hay una primera versión local en Astro con rutas ES/EN para inicio, proyectos,
   publicaciones, docencia y contacto. El build estático está configurado.
-- Hay tres fichas reales en `docs/inventario/proyectos/`. Arcontinuo y Plantitas
-  autorizan publicar su contenido; POTIOC/INRIA queda excluido del sitio hasta
-  confirmar permisos.
-- El sitio contiene dos proyectos y las cuatro publicaciones asociadas a
-  Arcontinuo. Las traducciones al inglés son borradores y requieren revisión.
+- Hay ocho fichas reales en `docs/inventario/proyectos/`. Arcontinuo, Plantitas
+  y LARC autorizan publicar su contenido. POTIOC/INRIA, Woodtech, iHEALTH y
+  Tornados requieren confirmación de permisos; PixelGuard debe limitar sus
+  recursos a material propio o sintético y no usar imágenes reales de menores.
+- El sitio contiene tres proyectos (Arcontinuo, Plantitas y LARC) y las cuatro
+  publicaciones asociadas a Arcontinuo. Las fichas de publicaciones ya están
+  migradas a Markdown y enlazadas; faltan las imágenes y figuras autorizadas.
+  Las traducciones al inglés son borradores y requieren revisión.
 - Faltan imágenes autorizadas. Docencia y sus materiales aún no tienen ficha.
 - Los tonos de la paleta y las fuentes de interfaz usados en el borrador son
   provisionales; la identidad visual final sigue pendiente de confirmación.
@@ -156,11 +170,24 @@ permiso confirmado para todo el contenido y los recursos visuales publicados.
 Los enlaces a centros y publicaciones se usarán para relacionar las secciones,
 sin duplicar sus fichas en el inventario del proyecto.
 
+## Formato del inventario de publicaciones
+
+Mantén todas las fichas como elementos de la lista `publications` en el único
+archivo `docs/inventario/publicaciones.md`. Astro lee este inventario Markdown
+directamente para generar la página bilingüe de publicaciones.
+
+Cada ficha debe registrar el título original, autores, venue, año, tipo en ambos
+idiomas y un enlace permanente. Puede relacionarse con un proyecto mediante su
+slug. La imagen principal y las figuras destacadas se guardan bajo
+`public/media/publications/<id>/`; cada recurso requiere texto alternativo ES/EN,
+y las figuras además requieren pies ES/EN. No se mostrarán recursos visuales
+ficticios ni imágenes cuya reutilización pública no esté autorizada.
+
 ## Decisiones pendientes
 
 | Tema | Estado / siguiente decisión |
 | --- | --- |
-| Inventario real | Hay tres fichas de proyectos. No se debe mostrar POTIOC/INRIA en el sitio hasta confirmar permisos; faltan las fichas de docencia y otros contenidos que se quieran incluir. |
+| Inventario real | Hay ocho fichas de proyectos. No se deben mostrar POTIOC/INRIA, Woodtech, iHEALTH ni Tornados hasta confirmar permisos; faltan las fichas de docencia y otros contenidos que se quieran incluir. |
 | Textos bilingües | Pendiente: entregar textos en español para traducir y revisar las versiones en inglés. |
 | Docencia y materiales públicos | Pendiente: entregar cursos, recursos públicos y los materiales que requieren solicitud. |
 | Identidad visual | Paleta, estilo y referencias definidas. Falta elegir tipografía final y tonos concretos. |

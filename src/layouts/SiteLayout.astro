@@ -6,9 +6,10 @@ interface Props {
   lang: Locale;
   title: string;
   description?: string;
+  compact?: boolean;
 }
 
-const { lang, title, description = title } = Astro.props;
+const { lang, title, description = title, compact = false } = Astro.props;
 const text = getInterfaceText(lang);
 const alternateLang = lang === "es" ? "en" : "es";
 const alternatePath = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, `/${alternateLang}`);
@@ -30,7 +31,7 @@ const navItems = [
     <meta name="theme-color" content="#101419" />
     <title>{title} · Marie González Inostroza</title>
   </head>
-  <body>
+  <body class:list={["site-body", compact && "site-body-compact", compact && lang === "en" && "site-body-compact-en"]}>
     <a class="skip-link" href="#main">{text.skipToContent}</a>
     <header class="site-header">
       <a class="wordmark" href={`/${lang}/`} aria-label="Marie González Inostroza — {text.nav.home}">
