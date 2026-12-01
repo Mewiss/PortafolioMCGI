@@ -72,9 +72,8 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
 - Los tonos de la paleta y las fuentes de interfaz usados en el borrador son
   provisionales; la identidad visual final sigue pendiente de confirmación.
 - Se eligió mantener el repositorio `PortafolioMCGI` y usar su URL de proyecto
-  de GitHub Pages. El workflow de Actions ya está preparado; Pages aún publica
-  desde la rama `main` y debe cambiarse a la fuente GitHub Actions antes del
-  primer despliegue.
+  de GitHub Pages. El workflow de Actions está activo y completó el primer
+  despliegue; el sitio está disponible en la URL elegida.
 
 ## Recomendación técnica: Astro y traducciones
 
@@ -195,7 +194,7 @@ ficticios ni imágenes cuya reutilización pública no esté autorizada.
 | Textos bilingües | Pendiente: entregar textos en español para traducir y revisar las versiones en inglés. |
 | Docencia y materiales públicos | Pendiente: entregar cursos, recursos públicos y los materiales que requieren solicitud. |
 | Identidad visual | Paleta, estilo y referencias definidas. Falta elegir tipografía final y tonos concretos. |
-| Repositorio de publicación | URL elegida: `https://mewiss.github.io/PortafolioMCGI/`; se conserva el repositorio actual. Falta cambiar la fuente de Pages a GitHub Actions y ejecutar el primer despliegue. |
+| Repositorio de publicación | URL elegida: `https://mewiss.github.io/PortafolioMCGI/`; se conserva el repositorio actual. El primer despliegue mediante Actions se completó correctamente. |
 | Privacidad | Botón por correo aprobado. Los apuntes de sistemas digitales y electrónica digital requieren solicitud; falta confirmar si también se restringirá código fuente específico. |
 
 ## Comparativa tipográfica inicial
