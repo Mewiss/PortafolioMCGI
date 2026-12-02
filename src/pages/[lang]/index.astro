@@ -40,7 +40,6 @@ const focusAreas = lang === "es"
       <section class="home-projects" id="projects" aria-labelledby="home-projects-title">
         <div class="home-project-heading">
           <div>
-            <p class="eyebrow">01 / {text.nav.projects}</p>
             <h2 id="home-projects-title">{text.projectsHeading}</h2>
             <p>{text.projectsIntro}</p>
           </div>
@@ -54,14 +53,12 @@ const focusAreas = lang === "es"
 
     <div class="home-bottom">
       <div class="home-institutions">
-        <p class="eyebrow">02 / {text.locationLabel}</p>
         <div class="collaborator-list">
           {institutions.map((institution) => <span>{institution}</span>)}
         </div>
       </div>
       <div class="home-contact">
         <div>
-          <p class="eyebrow">03 / {text.nav.contact}</p>
           <a class="home-email" href="mailto:marie.gonz.ino@gmail.com">marie.gonz.ino@gmail.com</a>
         </div>
         <a class="home-contact-link" href={getSitePath(`/${lang}/contact/`)}>{text.nav.contact} <span aria-hidden="true">↗</span></a>

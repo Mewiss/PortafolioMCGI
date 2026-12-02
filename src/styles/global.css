@@ -221,7 +221,7 @@ p {
 
 .section-intro {
   max-width: 620px;
-  margin: 0.8rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--muted);
 }
 
@@ -487,7 +487,7 @@ p {
 }
 
 .home-profile > .eyebrow {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.35rem;
 }
 
 .home-title {
@@ -503,7 +503,7 @@ p {
 }
 
 .home-role {
-  margin: 0.85rem 0 0.1rem;
+  margin: 0.6rem 0 0.1rem;
   color: var(--yellow);
   font-weight: 750;
   font-size: 0.95rem;
@@ -683,7 +683,15 @@ p {
 }
 
 .page-hero {
-  padding-block: 6rem 3rem;
+  padding-block: 4rem 1.5rem;
+}
+
+.page-hero + .content-section {
+  padding-top: 2rem;
+}
+
+.page-hero .empty-state {
+  margin-top: 1.5rem;
 }
 
 .page-hero h1 {
@@ -805,11 +813,11 @@ p {
 
 .detail-heading {
   max-width: 900px;
-  padding-block: 3.5rem 2.5rem;
+  padding-block: 2.5rem 1.5rem;
 }
 
 .detail-heading h1 {
-  margin: 1.5rem 0 1rem;
+  margin: 1rem 0 0.6rem;
   font-size: clamp(2.5rem, 7vw, 5rem);
   letter-spacing: -0.065em;
   line-height: 1.03;
@@ -1282,7 +1290,7 @@ p {
   }
 
   .page-hero {
-    padding-block: 4rem 2rem;
+    padding-block: 2.5rem 1rem;
   }
 
   .detail-grid {

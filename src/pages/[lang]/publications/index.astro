@@ -14,7 +14,6 @@ const publications = (await getPublications()).sort((first, second) => second.ye
 
 <SiteLayout lang={lang} title={text.publicationsPageTitle}>
   <section class="page-hero section-shell">
-    <p class="eyebrow">02 / {text.nav.publications}</p>
     <h1>{text.publicationsPageTitle}<span class="accent-mark">.</span></h1>
     <p class="section-intro">
       {lang === "es"
