@@ -6,7 +6,7 @@ export type LocalizedText = Record<Locale, string>;
 export const interfaceText: Record<
   Locale,
   {
-    nav: { home: string; projects: string; publications: string; teaching: string; contact: string };
+    nav: { home: string; projects: string; experience: string; publications: string; teaching: string; contact: string };
     role: string;
     bio: string;
     intro: string;
@@ -44,7 +44,7 @@ export const interfaceText: Record<
   }
 > = {
   es: {
-    nav: { home: "Inicio", projects: "Proyectos", publications: "Publicaciones", teaching: "Docencia", contact: "Contacto" },
+    nav: { home: "Inicio", projects: "Proyectos", experience: "Trayectoria", publications: "Publicaciones", teaching: "Docencia", contact: "Contacto" },
     role: "Ingeniera de I+D | Computer Vision | Edge AI",
     bio: "Ingeniera electrónica con Msc en Procesamiento de señales.",
     intro: "Diseño y desarrollo de sistemas interactivos que conectan percepción, hardware y experiencia humana.",
@@ -81,7 +81,7 @@ export const interfaceText: Record<
     footer: "Portafolio académico y técnico",
   },
   en: {
-    nav: { home: "Home", projects: "Projects", publications: "Publications", teaching: "Teaching", contact: "Contact" },
+    nav: { home: "Home", projects: "Projects", experience: "Experience", publications: "Publications", teaching: "Teaching", contact: "Contact" },
     role: "R&D Engineer | Computer Vision | Edge AI",
     bio: "Electronics engineer with an MSc in Signal Processing.",
     intro: "I design and develop interactive systems connecting perception, hardware, and human experience.",

@@ -11,19 +11,30 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
 - **Objetivo:** apoyar una postulación doctoral en HCI, destacando procesamiento
   de señales, sistemas embebidos y Edge AI.
 - **Secciones del MVP:** inicio, proyectos, publicaciones, docencia y contacto.
-  Libros/apuntes y juego quedan fuera de alcance por ahora.
+  La portada incluye además hitos, trayectoria y habilidades siguiendo la
+  estructura de la referencia aprobada. Libros/apuntes y juego quedan fuera.
 - **Idiomas:** español e inglés completos desde el primer release. Los textos
-  deben traducirse y revisarse en ambos idiomas.
+  deben traducirse y revisarse en ambos idiomas. El idioma predeterminado es
+  inglés: `/` conduce a `/en/`; el selector permite cambiar a español.
 - **Perfil público:** Marie González Inostroza; “Ingeniera de I+D | Computer
   Vision | Edge AI”; bio: “Ingeniera electrónica con Msc en Procesamiento de
   señales”.
 - **Contacto:** `marie.gonz.ino@gmail.com`. No incluir enlace a CV ni fotografía.
 - **LinkedIn:** mostrar un enlace con logo a
   [su perfil de LinkedIn](https://www.linkedin.com/in/marie-gonz%C3%A1lez-inostroza-478b5199/).
-- **Dirección visual:** paleta con teal, rosado y amarillo; mezcla de estilos
-  cyberpunk y dopamina; alto contraste. Se sugirieron las tipografías
-  Inconsolata o Titillium y dos referencias:
-  [galería de portafolios de Playbook](https://www.playbook.com/s/community/template-gallery).
+- **Estructura y contenido de portada:** la usuaria autorizó incluir la
+  formación, hitos, trayectoria profesional, habilidades y publicaciones que
+  aparecen en [propuestas-marie](https://ipassala.github.io/propuestas-marie/).
+  Esta autorización cubre el texto de esas secciones; no autoriza reutilizar
+  imágenes, código u otros recursos de terceros.
+- **Dirección visual:** composición editorial y paleta clara inspiradas en
+  [propuestas-marie](https://ipassala.github.io/propuestas-marie/): fondo
+  cálido `#F7F6F2` y carbón `#16181D`. Teal primario `#0D7377` para títulos
+  principales y enlaces; morado `#6A1B9A` para subtítulos, íconos y detalles.
+  Se conserva el amarillo `#E0B000` como acento auxiliar. Se mantiene el
+  contraste accesible; la tipografía final sigue pendiente. También se
+  sugirieron las tipografías Inconsolata o Titillium
+  y la [galería de portafolios de Playbook](https://www.playbook.com/s/community/template-gallery).
   Como referencia adicional de contenido e interacción se compartió
   [Shanna Hollingworth's portfolio](https://shanna1408.github.io/#portfolio):
   usar imágenes de proyectos responsivas y revelar información al pasar el
@@ -31,9 +42,10 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   también debe funcionar con teclado y en pantallas táctiles.
 - **Accesibilidad:** se aprobaron diseño responsive, navegación por teclado,
   foco visible, alto contraste y respeto a la preferencia de movimiento reducido.
-- **Inicio:** mantener perfil, áreas de enfoque, proyectos destacados,
-  instituciones y contacto visibles en una sola vista de escritorio de
-  1366×768 o mayor; en móvil se permite desplazamiento vertical.
+- **Inicio:** seguir la estructura editorial de la referencia: perfil y hechos
+  destacados, proyectos, trayectoria, habilidades, publicaciones y contacto.
+  La página puede desplazarse verticalmente también en escritorio; debe seguir
+  siendo responsive y accesible.
 - **Proyectos:** mostrar los proyectos publicables en una galería. Al seleccionar
   una tarjeta, abrir los detalles en un diálogo amplio, accesible por teclado y
   táctil, con opción para visitar la ficha dedicada.
@@ -64,13 +76,17 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   y LARC autorizan publicar su contenido. POTIOC/INRIA, Woodtech, iHEALTH y
   Tornados requieren confirmación de permisos; PixelGuard debe limitar sus
   recursos a material propio o sintético y no usar imágenes reales de menores.
-- El sitio contiene tres proyectos (Arcontinuo, Plantitas y LARC) y las cuatro
-  publicaciones asociadas a Arcontinuo. Las fichas de publicaciones ya están
+- El sitio contiene tres proyectos (Arcontinuo, Plantitas y LARC) y seis
+  publicaciones (cinco asociadas a Arcontinuo). Las fichas de publicaciones ya están
   migradas a Markdown y enlazadas; faltan las imágenes y figuras autorizadas.
   Las traducciones al inglés son borradores y requieren revisión.
+- La portada incorpora la formación, hitos, trayectoria y habilidades de la
+  referencia aprobada. Los permisos para publicar fichas y recursos de
+  proyectos adicionales siguen evaluándose por separado.
 - Faltan imágenes autorizadas. Docencia y sus materiales aún no tienen ficha.
-- Los tonos de la paleta y las fuentes de interfaz usados en el borrador son
-  provisionales; la identidad visual final sigue pendiente de confirmación.
+- La paleta clara, el teal `#0D7377`, el morado `#6A1B9A` y la dirección
+  editorial de propuestas-marie están confirmados; la tipografía de interfaz
+  sigue pendiente de confirmación.
 - Se eligió mantener el repositorio `PortafolioMCGI` y usar su URL de proyecto
   de GitHub Pages. El workflow de Actions está activo y completó el primer
   despliegue; el sitio está disponible en la URL elegida.

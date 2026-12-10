@@ -1,8 +1,8 @@
 # Portafolio MCGI
 
 Sitio estático bilingüe (español e inglés) para el portafolio académico y
-técnico de Marie González Inostroza. Está construido con Astro; el destino de
-publicación previsto es GitHub Pages.
+técnico de Marie González Inostroza. Está construido con Astro y publicado en
+[GitHub Pages](https://mewiss.github.io/PortafolioMCGI/).
 
 ## Desarrollo local
 
@@ -28,15 +28,19 @@ npm run preview
 - `/es/teaching/` y `/en/teaching/`: docencia
 - `/es/contact/` y `/en/contact/`: contacto
 
-Los datos del portafolio se mantienen en `src/data/site.ts`. Las fichas de
-inventario están en `docs/inventario/proyectos/`; este repositorio puede hacerse
-público, así que no guardes allí información confidencial ni recursos sin
-permiso de publicación.
+La ruta raíz `/` abre por defecto la versión en inglés (`/en/`).
+
+Los proyectos y los textos de interfaz se mantienen en `src/data/site.ts`; el
+contenido de perfil, hitos, trayectoria y habilidades de la portada está en
+`src/data/profile.ts`. Las fichas de publicaciones están en
+`docs/inventario/publicaciones.md`. Este repositorio puede hacerse público, así
+que no guardes allí información confidencial ni recursos sin permiso de
+publicación.
 
 ## Estado de publicación
 
-Esta primera versión es un borrador local: las traducciones al inglés requieren
-revisión humana y aún faltan imágenes autorizadas. El proyecto POTIOC/INRIA no
-se incluye en el sitio mientras sus permisos estén por confirmar. No desplegar
-hasta resolver estas condiciones. Los tonos de color y las fuentes usados en
-esta versión también son provisionales.
+La versión publicada sigue siendo un borrador: las traducciones al inglés
+requieren revisión humana y aún faltan imágenes autorizadas. El proyecto
+POTIOC/INRIA no se incluye mientras sus permisos estén por confirmar. La paleta
+usa fondo cálido (`#F7F6F2`), teal (`#0D7377`) y morado (`#6A1B9A`); la tipografía
+final sigue pendiente.

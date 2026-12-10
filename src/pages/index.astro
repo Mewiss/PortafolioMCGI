@@ -1,24 +1,27 @@
 ---
 import "../styles/global.css";
 import { getSitePath } from "../data/site";
+
+const englishPath = getSitePath("/en/");
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101419" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta http-equiv="refresh" content={`0;url=${englishPath}`} />
     <title>Marie González Inostroza · Portfolio</title>
   </head>
   <body class="language-landing">
     <main class="language-landing-content">
-      <p class="eyebrow">Portfolio / Portafolio</p>
+      <p class="eyebrow">Portfolio</p>
       <h1>Marie González Inostroza</h1>
-      <p>Selecciona un idioma para continuar / Choose a language to continue</p>
+      <p>Opening the English portfolio.</p>
       <div class="language-options">
-        <a class="button button-primary" href={getSitePath("/es/")}>Español <span aria-hidden="true">↗</span></a>
-        <a class="button button-secondary" href={getSitePath("/en/")} lang="en">English <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href={englishPath}>Continue in English <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={getSitePath("/es/")} lang="es">Ver en español <span aria-hidden="true">↗</span></a>
       </div>
     </main>
   </body>

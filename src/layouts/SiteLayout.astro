@@ -6,10 +6,10 @@ interface Props {
   lang: Locale;
   title: string;
   description?: string;
-  compact?: boolean;
+  home?: boolean;
 }
 
-const { lang, title, description = title, compact = false } = Astro.props;
+const { lang, title, description = title, home = false } = Astro.props;
 const text = getInterfaceText(lang);
 const alternateLang = lang === "es" ? "en" : "es";
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -18,12 +18,12 @@ const currentPath = basePath && Astro.url.pathname.startsWith(`${basePath}/`)
   : Astro.url.pathname;
 const alternatePath = getSitePath(currentPath.replace(/^\/(es|en)(?=\/|$)/, `/${alternateLang}`));
 const navItems = [
-  { href: getSitePath(`/${lang}/`), label: text.nav.home },
-  { href: getSitePath(`/${lang}/projects/`), label: text.nav.projects },
-  { href: getSitePath(`/${lang}/publications/`), label: text.nav.publications },
+  { href: home ? "#projects" : getSitePath(`/${lang}/projects/`), label: text.nav.projects },
+  { href: home ? "#experience" : `${getSitePath(`/${lang}/`)}#experience`, label: text.nav.experience },
+  { href: home ? "#publications" : getSitePath(`/${lang}/publications/`), label: text.nav.publications },
   { href: getSitePath(`/${lang}/teaching/`), label: text.nav.teaching },
-  { href: getSitePath(`/${lang}/contact/`), label: text.nav.contact },
 ];
+const contactPath = home ? "#contact" : getSitePath(`/${lang}/contact/`);
 ---
 
 <!doctype html>
@@ -32,14 +32,14 @@ const navItems = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#101419" />
+    <meta name="theme-color" content="#f7f6f2" />
     <title>{title} · Marie González Inostroza</title>
   </head>
-  <body class:list={["site-body", compact && "site-body-compact", compact && lang === "en" && "site-body-compact-en"]}>
+  <body class="site-body">
     <a class="skip-link" href="#main">{text.skipToContent}</a>
     <header class="site-header">
       <a class="wordmark" href={getSitePath(`/${lang}/`)} aria-label="Marie González Inostroza — {text.nav.home}">
-        <span class="wordmark-mark">MGI</span>
+        <span class="wordmark-mark">MG</span>
         <span class="wordmark-name">Marie González<br />Inostroza</span>
       </a>
       <nav class="main-nav" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
@@ -48,6 +48,7 @@ const navItems = [
       <a class="language-switch" href={alternatePath} lang={alternateLang} hreflang={alternateLang}>
         {alternateLang.toUpperCase()}
       </a>
+      <a class="header-contact" href={contactPath}>{text.nav.contact}</a>
     </header>
     {lang === "en" && <p class="translation-note global-translation-note" role="note">{text.englishDraft}</p>}
     <main id="main">
