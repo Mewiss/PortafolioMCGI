@@ -1,5 +1,6 @@
 ---
 import ProjectDetails from "./ProjectDetails.astro";
+import { getProjectRepositoryUrl } from "../data/projectRepositories";
 import { getInterfaceText, getSitePath, type Locale, type Project } from "../data/site";
 
 interface Props {
@@ -9,6 +10,10 @@ interface Props {
 
 const { projects, lang } = Astro.props;
 const text = getInterfaceText(lang);
+const projectRepositoryUrls = await Promise.all(
+  projects.map(async (project) => [project.slug, await getProjectRepositoryUrl(project.slug)] as const),
+);
+const repositoryUrls = new Map(projectRepositoryUrls);
 ---
 
 <div class="project-gallery" data-project-gallery>
@@ -52,6 +57,7 @@ const text = getInterfaceText(lang);
   const dialogId = `project-dialog-${project.slug}`;
   const titleId = `${dialogId}-title`;
   const summaryId = `${dialogId}-summary`;
+  const repositoryUrl = repositoryUrls.get(project.slug);
   return (
     <dialog
       class="project-dialog"
@@ -68,15 +74,22 @@ const text = getInterfaceText(lang);
             </span>
             <span class="project-period">{project.period[lang]}</span>
           </div>
-          <form method="dialog">
-            <button class="project-dialog-close" type="submit" aria-label={text.closeProjectDetails} autofocus>
-              <span aria-hidden="true">×</span>
-            </button>
-          </form>
+          <div class="project-dialog-actions">
+            {repositoryUrl && (
+              <a class="button button-primary repository-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
+                {lang === "es" ? "Ver repositorio" : "View repository"} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <form method="dialog">
+              <button class="project-dialog-close" type="submit" aria-label={text.closeProjectDetails} autofocus>
+                <span aria-hidden="true">×</span>
+              </button>
+            </form>
+          </div>
         </header>
         <h2 class="project-dialog-title" id={titleId}>{project.title[lang]}</h2>
         <p class="project-dialog-summary" id={summaryId}>{project.summary[lang]}</p>
-        <ProjectDetails project={project} lang={lang} />
+        <ProjectDetails project={project} lang={lang} showRepositoryButton={false} />
         <a class="project-dialog-link" href={getSitePath(`/${lang}/projects/${project.slug}/`)}>
           {text.fullProjectPage} <span aria-hidden="true">↗</span>
         </a>

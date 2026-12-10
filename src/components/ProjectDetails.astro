@@ -6,9 +6,10 @@ import { getInterfaceText, getSitePath, type Locale, type Project } from "../dat
 interface Props {
   project: Project;
   lang: Locale;
+  showRepositoryButton?: boolean;
 }
 
-const { project, lang } = Astro.props;
+const { project, lang, showRepositoryButton = true } = Astro.props;
 const text = getInterfaceText(lang);
 const publications = await getPublications();
 const relatedPublications = publications.filter((publication) => publication.projectSlug === project.slug);
@@ -53,7 +54,7 @@ const repositoryUrl = await getProjectRepositoryUrl(project.slug);
   </section>
 
   <aside class="detail-aside">
-    {repositoryUrl && (
+    {showRepositoryButton && repositoryUrl && (
       <a class="button button-primary repository-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
         {lang === "es" ? "Ver repositorio" : "View repository"} <span aria-hidden="true">↗</span>
       </a>
