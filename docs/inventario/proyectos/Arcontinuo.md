@@ -1,3 +1,8 @@
+---
+slug: deteccion-gestual-fpga-instrumentos-musicales
+repo_url: https://github.com/rcadiz/flctk
+---
+
 ## Proyecto 2: Detección Gestual en Tiempo Real e Instrumentos Musicales Digitales en FPGA
 
 ### IDENTIFICACIÓN
@@ -24,7 +29,7 @@
   - Cadiz, R. & González-Inostroza, M. (2018). *Fuzzy Logic Control Toolkit 2.0: composing and synthesis by fuzzification*. Proc. NIME 2018.
   - González-Inostroza, M., Sylleros, A. & Cadiz, R.F. (2017). *Understanding Interaction in musical multi-touch surfaces*. Proc. ICMC 2017.
   - González-Inostroza, M. (2018). *Design of a mapping strategy for computer sound synthesis in multi-touch surfaces based on gesture recognition*. MSc Thesis, Pontificia Universidad Católica de Chile.
-- **Repositorio, demo o sitio público:** *Fuzzy Logic Control Toolkit 2.0* (herramienta publicada en NIME 2018; agregar enlace directo a GitHub/sitio si está activo).
+- **Repositorio, demo o sitio público:** [Fuzzy Logic Control Toolkit](https://github.com/rcadiz/flctk), herramienta publicada en NIME 2018.
 
 ### IMÁGENES Y PERMISOS
 - **Imagen(es) disponibles (nombre/URL y qué muestra cada una):** Pendiente de adjuntar (ej. diagrama de arquitectura del procesamiento en FPGA o captura de la interfaz de mapeo gestual / instrumento *Arcontinuo*).

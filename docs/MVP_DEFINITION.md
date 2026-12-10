@@ -48,7 +48,10 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   siendo responsive y accesible.
 - **Proyectos:** mostrar los proyectos publicables en una galería. Al seleccionar
   una tarjeta, abrir los detalles en un diálogo amplio, accesible por teclado y
-  táctil, con opción para visitar la ficha dedicada.
+  táctil, con opción para visitar la ficha dedicada. Cuando la ficha de
+  inventario incluya `repo_url` público, mostrar un botón de acceso al
+  repositorio; la URL se lee de ese archivo y no se duplica en el código del
+  sitio.
 - **Publicaciones:** mantener una ficha Markdown por publicación en
   `docs/inventario/publicaciones.md` como fuente directa de la página del sitio.
   El archivo contiene todas las fichas, cada una con un enlace, una imagen
@@ -150,6 +153,11 @@ un dato no está disponible, escribir `Pendiente` en vez de inferirlo. No inclui
 material confidencial en la ficha ni adjuntarlo al inventario.
 
 ```text
+---
+slug: slug-del-proyecto
+repo_url: https://github.com/usuario/repositorio # o null si no hay enlace público confirmado
+---
+
 IDENTIFICACIÓN
 - Slug sugerido (corto, sin espacios):                         [Obligatorio]
 - Título original:                                              [Obligatorio]

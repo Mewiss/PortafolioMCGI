@@ -1,3 +1,8 @@
+---
+slug: vision-embebida-raspberry-pi-robotica-larc
+repo_url: https://github.com/Mewiss/icaro2016
+---
+
 ## Proyecto 7: Sistema Embebido de Visión por Computador para Robótica Autónoma (LARC)
 
 ### IDENTIFICACIÓN
@@ -20,7 +25,7 @@
 ### RELACIONES Y ENLACES
 - **Centro(s), institución(es) o colaborador(es) que se pueden nombrar:** Grupo ICARO (Ingenieros en Control Automático y Robótica), Pontificia Universidad Católica de Chile (PUC); Latin American Robotics Contest (LARC).
 - **Publicación(es) relacionadas (título y DOI/URL, si corresponde):** No aplica.
-- **Repositorio, demo o sitio público:** No disponible / archivo histórico del equipo ICARO.
+- **Repositorio, demo o sitio público:** [Repositorio público del equipo ICARO 2016](https://github.com/Mewiss/icaro2016).
 
 ### IMÁGENES Y PERMISOS
 - **Imagen(es) disponibles (nombre/URL y qué muestra cada una):** Pendiente de adjuntar (ej. fotografía del robot autónomo o diagrama del sistema de visión en Raspberry Pi).

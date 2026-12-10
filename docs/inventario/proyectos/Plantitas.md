@@ -1,3 +1,8 @@
+---
+slug: plantitas-edge-ai-telemetria
+repo_url: https://github.com/Mewiss/Plantitas
+---
+
 ## Proyecto 3: Plantitas — Sistema de Telemetría y Edge AI para Monitoreo de Plantas
 
 ### IDENTIFICACIÓN
@@ -20,7 +25,7 @@
 ### RELACIONES Y ENLACES
 - **Centro(s), institución(es) o colaborador(es) que se pueden nombrar:** Proyecto personal / independiente.
 - **Publicación(es) relacionadas (título y DOI/URL, si corresponde):** No aplica.
-- **Repositorio, demo o sitio público:** Por definir / pendiente de publicar enlace público.
+- **Repositorio, demo o sitio público:** [Repositorio público de Plantitas](https://github.com/Mewiss/Plantitas).
 
 ### IMÁGENES Y PERMISOS
 - **Imagen(es) disponibles (nombre/URL y qué muestra cada una):** Pendiente de adjuntar (ej. esquema de arquitectura hardware-backend-interfaz, montaje del sensor y microcontrolador, o vista preliminar del dashboard).

@@ -39,4 +39,15 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { publications };
+const projectInventory = defineCollection({
+  loader: glob({
+    pattern: ["*.md", "!README.md"],
+    base: "./docs/inventario/proyectos",
+  }),
+  schema: z.object({
+    slug: z.string().optional(),
+    repo_url: z.string().url().nullable().optional(),
+  }),
+});
+
+export const collections = { publications, projectInventory };
