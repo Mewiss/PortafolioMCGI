@@ -31,8 +31,10 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   [propuestas-marie](https://ipassala.github.io/propuestas-marie/): fondo
   cálido `#F7F6F2` y carbón `#16181D`. Teal primario `#0D7377` para títulos
   principales y enlaces; morado `#6A1B9A` para subtítulos, íconos y detalles.
-  Se conserva el amarillo `#E0B000` como acento auxiliar. Se mantiene el
-  contraste accesible; la tipografía final sigue pendiente. También se
+  Amarillo dorado vivo `#F2C94C` para acentos y superficies, con fondo suave
+  `#FFF4CC`; el texto asociado usa `#765600` (contraste 6.26:1 sobre el fondo
+  cálido). Se mantiene el contraste accesible; la tipografía final sigue
+  pendiente. También se
   sugirieron las tipografías Inconsolata o Titillium
   y la [galería de portafolios de Playbook](https://www.playbook.com/s/community/template-gallery).
   Como referencia adicional de contenido e interacción se compartió
@@ -87,9 +89,9 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
   referencia aprobada. Los permisos para publicar fichas y recursos de
   proyectos adicionales siguen evaluándose por separado.
 - Faltan imágenes autorizadas. Docencia y sus materiales aún no tienen ficha.
-- La paleta clara, el teal `#0D7377`, el morado `#6A1B9A` y la dirección
-  editorial de propuestas-marie están confirmados; la tipografía de interfaz
-  sigue pendiente de confirmación.
+- La paleta clara, el teal `#0D7377`, el morado `#6A1B9A`, el amarillo dorado
+  `#F2C94C` y la dirección editorial de propuestas-marie están confirmados; la
+  tipografía de interfaz sigue pendiente de confirmación.
 - Se eligió mantener el repositorio `PortafolioMCGI` y usar su URL de proyecto
   de GitHub Pages. El workflow de Actions está activo y completó el primer
   despliegue; el sitio está disponible en la URL elegida.

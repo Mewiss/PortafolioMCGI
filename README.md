@@ -30,6 +30,13 @@ npm run preview
 
 La ruta raíz `/` abre por defecto la versión en inglés (`/en/`).
 
+## Configuración de GitHub Pages
+
+En **Settings → Pages → Build and deployment → Source**, selecciona **GitHub
+Actions**. El workflow `.github/workflows/deploy.yml` compila el sitio con Astro
+y publica `dist`; la opción **Deploy from a branch** activa el builder Jekyll,
+que no puede procesar los archivos `.astro`.
+
 Los proyectos y los textos de interfaz se mantienen en `src/data/site.ts`; el
 contenido de perfil, hitos, trayectoria y habilidades de la portada está en
 `src/data/profile.ts`. Las fichas de publicaciones están en
@@ -42,5 +49,5 @@ publicación.
 La versión publicada sigue siendo un borrador: las traducciones al inglés
 requieren revisión humana y aún faltan imágenes autorizadas. El proyecto
 POTIOC/INRIA no se incluye mientras sus permisos estén por confirmar. La paleta
-usa fondo cálido (`#F7F6F2`), teal (`#0D7377`) y morado (`#6A1B9A`); la tipografía
-final sigue pendiente.
+usa fondo cálido (`#F7F6F2`), teal (`#0D7377`), morado (`#6A1B9A`) y amarillo
+dorado vivo (`#F2C94C`); la tipografía final sigue pendiente.
