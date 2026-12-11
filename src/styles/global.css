@@ -1518,15 +1518,18 @@ h3 {
   .main-nav {
     order: 3;
     width: 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 0.2rem;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: center;
     border-radius: 20px;
   }
 
   .main-nav a {
-    flex: 0 0 auto;
-    padding-inline: 0.75rem;
+    flex: 0 1 auto;
+    justify-content: center;
+    padding-inline: clamp(0.25rem, 1.5vw, 0.75rem);
+    font-size: clamp(0.68rem, 2.3vw, 0.84rem);
+    white-space: nowrap;
   }
 
   .home-hero-grid {
