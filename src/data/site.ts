@@ -132,6 +132,13 @@ export interface Project {
   relevance: LocalizedText;
   institutions: string[];
   imageDescription: LocalizedText;
+  videoPlaylistId?: string;
+  figures?: {
+    placement: "challenge" | "relevance";
+    src: string;
+    alt: LocalizedText;
+    caption: LocalizedText;
+  }[];
   image?: {
     src: string;
     alt: LocalizedText;
@@ -179,6 +186,33 @@ export const projects: Project[] = [
       es: "Diagrama de flujo del sistema de detección de dedos en FPGA y mapeo gestual.",
       en: "Flow diagram of the FPGA finger-detection system and gesture mapping.",
     },
+    videoPlaylistId: "PLj4BX1QkmDLpEBLaOg5GEi53eXnpK0RnQ",
+    figures: [
+      {
+        placement: "relevance",
+        src: "/media/projects/deteccion-gestual-fpga-instrumentos-musicales/Features.png",
+        alt: {
+          es: "Trazas de características de gestos con gráficos de movimiento en la parte superior.",
+          en: "Gesture-feature traces with movement diagrams above.",
+        },
+        caption: {
+          es: "Características de gesto: CoMx, CoMy, CoMz, Weight, Shape y Direct.",
+          en: "Gesture features: CoMx, CoMy, CoMz, Weight, Shape, and Direct.",
+        },
+      },
+      {
+        placement: "challenge",
+        src: "/media/projects/deteccion-gestual-fpga-instrumentos-musicales/Interaction.png",
+        alt: {
+          es: "Diagrama de flujo desde una superficie multitáctil hasta el procesamiento gestual, el mapeo difuso y la síntesis.",
+          en: "Flow diagram from a multitouch surface through gesture processing and fuzzy mapping to synthesis.",
+        },
+        caption: {
+          es: "Flujo de interacción, procesamiento gestual expresivo, mapeo basado en lógica difusa y síntesis.",
+          en: "Interaction, expressive gesture processing, fuzzy-logic mapping, and synthesis flow.",
+        },
+      },
+    ],
     image: {
       src: "/media/projects/deteccion-gestual-fpga-instrumentos-musicales/cover.jpg",
       alt: {
