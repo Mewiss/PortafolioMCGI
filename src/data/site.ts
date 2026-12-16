@@ -316,6 +316,53 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    slug: "resguardo-proteccion-rostros",
+    title: {
+      es: "Resguardo: protección de rostros en fotos y videos",
+      en: "Resguardo: face privacy in photos and videos",
+    },
+    period: { es: "Nov 2026 · En curso", en: "Nov 2026 · Ongoing" },
+    type: "ongoing",
+    summary: {
+      es: "Aplicación web bilingüe que ayuda a proteger la privacidad de niñas, niños y adolescentes al compartir fotos y videos. Permite detectar rostros, elegir máscaras, revisar el resultado y descargarlo o compartirlo; la API integra Amazon Rekognition para la detección facial.",
+      en: "A bilingual web application that helps protect children's and adolescents' privacy when sharing photos and videos. It lets people detect faces, choose masks, review the result, and download or share it; its API integrates Amazon Rekognition for face detection.",
+    },
+    challenge: {
+      es: "Facilitar la protección de los rostros de menores en fotos y videos antes de compartirlos, sin tener que editar cada rostro manualmente.",
+      en: "Make it easier to protect children's faces in photos and videos before sharing them, without having to edit each face manually.",
+    },
+    contribution: {
+      es: "Participé en la ideación, el desarrollo del backend y la coordinación del equipo.",
+      en: "I contributed to ideation and backend development, and coordinated the team.",
+    },
+    methods: [
+      { es: "Python y FastAPI", en: "Python and FastAPI" },
+      { es: "AWS Lambda y Amazon Rekognition", en: "AWS Lambda and Amazon Rekognition" },
+      { es: "AWS Amplify, CloudFront y AWS WAF", en: "AWS Amplify, CloudFront, and AWS WAF" },
+      { es: "Procesamiento de imágenes y video en el navegador", en: "Browser-based image and video processing" },
+    ],
+    outcome: {
+      es: "Proyecto en curso con una aplicación web bilingüe y una demo pública.",
+      en: "Ongoing project with a bilingual web application and a public demo.",
+    },
+    relevance: {
+      es: "Aborda una necesidad de privacidad mediante una interfaz que permite seleccionar rostros, configurar máscaras y revisar el resultado antes de compartirlo. Combina diseño de interacción con visión por computador en una herramienta de impacto social.",
+      en: "It addresses a privacy need through an interface that lets people select faces, configure masks, and review the result before sharing. It combines interaction design and computer vision in a social-impact tool.",
+    },
+    institutions: ["Equipo HermanitasMacagi", "Hackathon AWS × Código Facilito"],
+    imageDescription: {
+      es: "Recorrido animado por la interfaz de Resguardo con ilustraciones de rostros cubiertos.",
+      en: "Animated walkthrough of the Resguardo interface with illustrations of covered faces.",
+    },
+    image: {
+      src: "/media/projects/resguardo-proteccion-rostros/recorrido.gif",
+      alt: {
+        es: "Recorrido animado por la interfaz de Resguardo, con ilustraciones de rostros cubiertos y opciones para subir fotos o videos.",
+        en: "Animated walkthrough of the Resguardo interface, with illustrations of covered faces and options to upload photos or videos.",
+      },
+    },
+  },
 ];
 
 export function getInterfaceText(locale: Locale) {
