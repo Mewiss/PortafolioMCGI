@@ -77,12 +77,12 @@ separa los acuerdos existentes de las decisiones que requieren confirmación.
 
 - Hay una primera versión local en Astro con rutas ES/EN para inicio, proyectos,
   publicaciones, docencia y contacto. El build estático está configurado.
-- Hay ocho fichas reales en `docs/inventario/proyectos/`. Arcontinuo, Plantitas
+- Hay nueve fichas reales en `docs/inventario/proyectos/`. Arcontinuo, Plantitas
   y LARC autorizan publicar su contenido. POTIOC/INRIA, Woodtech, iHEALTH y
   Tornados requieren confirmación de permisos; PixelGuard debe limitar sus
   recursos a material propio o sintético y no usar imágenes reales de menores.
-- El sitio contiene tres proyectos (Arcontinuo, Plantitas y LARC) y seis
-  publicaciones (cinco asociadas a Arcontinuo). Las fichas de publicaciones ya están
+- El sitio contiene cuatro proyectos (Arcontinuo, Plantitas, LARC y Resguardo)
+  y seis publicaciones (cinco asociadas a Arcontinuo). Las fichas de publicaciones ya están
   migradas a Markdown y enlazadas; faltan las imágenes y figuras autorizadas.
   Las traducciones al inglés son borradores y requieren revisión.
 - La portada incorpora la formación, hitos, trayectoria y habilidades de la
@@ -216,7 +216,7 @@ ficticios ni imágenes cuya reutilización pública no esté autorizada.
 
 | Tema | Estado / siguiente decisión |
 | --- | --- |
-| Inventario real | Hay ocho fichas de proyectos. No se deben mostrar POTIOC/INRIA, Woodtech, iHEALTH ni Tornados hasta confirmar permisos; faltan las fichas de docencia y otros contenidos que se quieran incluir. |
+| Inventario real | Hay nueve fichas de proyectos. No se deben mostrar POTIOC/INRIA, Woodtech, iHEALTH ni Tornados hasta confirmar permisos; faltan las fichas de docencia y otros contenidos que se quieran incluir. |
 | Textos bilingües | Pendiente: entregar textos en español para traducir y revisar las versiones en inglés. |
 | Docencia y materiales públicos | Pendiente: entregar cursos, recursos públicos y los materiales que requieren solicitud. |
 | Identidad visual | Paleta, estilo y referencias definidas. Falta elegir tipografía final y tonos concretos. |

@@ -14,6 +14,16 @@ const text = getInterfaceText(lang);
 const publications = (await getPublications()).sort((first, second) => second.year - first.year);
 const publicationYears = publications.map((publication) => publication.year);
 const publicationPeriod = `${Math.min(...publicationYears)}–${Math.max(...publicationYears)}`;
+const featuredProjectSlugs = [
+  "resguardo-proteccion-rostros",
+  "deteccion-gestual-fpga-instrumentos-musicales",
+  "plantitas-edge-ai-telemetria",
+];
+const featuredProjects = featuredProjectSlugs.map((slug) => {
+  const project = projects.find((entry) => entry.slug === slug);
+  if (!project) throw new Error(`Featured project "${slug}" was not found.`);
+  return project;
+});
 ---
 
 <SiteLayout lang={lang} title={text.homePageTitle} description={profileSummary[lang]} home>
@@ -86,7 +96,7 @@ const publicationPeriod = `${Math.min(...publicationYears)}–${Math.max(...publ
         </div>
         <a class="text-link" href={getSitePath(`/${lang}/projects/`)}>{text.allProjects} <span aria-hidden="true">↗</span></a>
       </div>
-      <ProjectGallery projects={projects} lang={lang} />
+      <ProjectGallery projects={featuredProjects} lang={lang} />
     </section>
 
     <section class="home-section home-experience section-shell" id="experience" aria-labelledby="home-experience-title">
