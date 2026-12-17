@@ -1,0 +1,401 @@
+---
+import type { Locale } from "../data/site";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const labels = {
+  es: {
+    eyebrow: "DEMO CONCEPTUAL · PROPUESTA 2",
+    title: "De las coordenadas al movimiento expresivo",
+    alt: "Esquema conceptual: las señales X, Y, Z y el área de los dedos se procesan en un computador para obtener características físicas y factores Laban, aplicar una regla difusa y representar una salida sonora.",
+    input: "ENTRADAS · POR DEDO",
+    axisZ: "z / presión",
+    area: "área",
+    computer: "COMPUTADOR · PROCESAMIENTO",
+    physical: "CARACTERÍSTICAS FÍSICAS",
+    physicalValues: "velocidad · curvatura",
+    physicalValues2: "área total · CoM",
+    laban: "LMA · EFFORT Y SHAPE",
+    labanValues: "Weight · Time · Space · Flow",
+    shape: "Shape",
+    fuzzy: "MAPEO DIFUSO · FLCTK",
+    memberships: "MEMBRESÍAS",
+    outputs: "SALIDAS AGRUPADAS",
+    physicalGroup: "Físicas · velocidad / curvatura / área / CoM",
+    effortGroup: "Effort · Weight / Time / Space / Flow",
+    sound: "símbolo sonoro",
+    description:
+      "Las ondas ilustran grupos de señales derivados, no datos medidos. La regla muestra una regla lingüística proporcionada para la tesis; el símbolo final representa una salida sonora, sin reproducir audio.",
+  },
+  en: {
+    eyebrow: "CONCEPTUAL DEMO · PROPOSAL 2",
+    title: "From coordinates to expressive movement",
+    alt: "Conceptual diagram: finger X, Y, Z and area signals are processed by a computer into physical features and Laban factors, passed through a fuzzy rule, and represented as a sound output.",
+    input: "INPUTS · PER FINGER",
+    axisZ: "z / pressure",
+    area: "area",
+    computer: "COMPUTER · PROCESSING",
+    physical: "PHYSICAL FEATURES",
+    physicalValues: "velocity · curvature",
+    physicalValues2: "total area · CoM",
+    laban: "LMA · EFFORT AND SHAPE",
+    labanValues: "Weight · Time · Space · Flow",
+    shape: "Shape",
+    fuzzy: "FUZZY MAPPING · FLCTK",
+    memberships: "MEMBERSHIPS",
+    outputs: "GROUPED OUTPUTS",
+    physicalGroup: "Physical · velocity / curvature / area / CoM",
+    effortGroup: "Effort · Weight / Time / Space / Flow",
+    sound: "sound symbol",
+    description:
+      "The waves illustrate grouped derived signals, not measured data. The rule is a linguistic rule supplied for the thesis; the final symbol represents a sound output, with no audio playback.",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+---
+
+<figure class="arcontinuo-processing-demo">
+  <p class="eyebrow">{labels[lang].eyebrow}</p>
+  <h3>{labels[lang].title}</h3>
+  <svg
+    class="processing-diagram processing-diagram-desktop"
+    viewBox="0 0 1200 360"
+    role="img"
+    aria-label={labels[lang].alt}
+    focusable="false"
+  >
+    <rect width="1200" height="360" fill="#E9E6DD" />
+
+    <rect x="24" y="74" width="210" height="220" rx="14" fill="#F7F6F2" stroke="#3A3D44" stroke-opacity=".3" />
+    <text x="42" y="101" class="diagram-heading">{labels[lang].input}</text>
+    <text x="42" y="137" class="input-label">x</text>
+    <path d="M94 133 q8 -10 16 0 t16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-teal" />
+    <text x="42" y="173" class="input-label">y</text>
+    <path d="M94 169 q8 10 16 0 t16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-pink" />
+    <text x="42" y="209" class="input-label">{labels[lang].axisZ}</text>
+    <path d="M120 205 q7 -9 14 0 t14 0 14 0 14 0 14 0" class="input-wave input-wave-gold" />
+    <text x="42" y="249" class="input-label">{labels[lang].area}</text>
+    <path d="M94 245 q8 8 16 0 t16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-ink" />
+    <text x="42" y="276" class="diagram-note">{lang === "es" ? "señales ilustrativas" : "illustrative signals"}</text>
+
+    <path d="M234 184 H274" class="flow-line" />
+    <path d="M268 178 L276 184 L268 190" fill="none" stroke="#3A3D44" stroke-width="1.5" />
+
+    <rect x="282" y="36" width="546" height="288" rx="18" fill="#FFFFFF" stroke="#3A3D44" stroke-opacity=".28" />
+    <rect x="298" y="52" width="514" height="27" rx="7" fill="#16181D" />
+    <text x="314" y="70" class="screen-heading">{labels[lang].computer}</text>
+    <circle cx="792" cy="65" r="4" class="status-light" />
+
+    <rect x="300" y="91" width="246" height="72" rx="9" fill="#E3F3F0" stroke="#0E8C80" stroke-opacity=".35" />
+    <text x="314" y="112" class="stage-heading">{labels[lang].physical}</text>
+    <text x="314" y="136" class="stage-copy">{labels[lang].physicalValues}</text>
+    <text x="314" y="153" class="stage-copy">{labels[lang].physicalValues2}</text>
+
+    <rect x="558" y="91" width="254" height="72" rx="9" fill="#FBE6EE" stroke="#D6336C" stroke-opacity=".35" />
+    <text x="572" y="112" class="stage-heading">{labels[lang].laban}</text>
+    <text x="572" y="136" class="stage-copy">{labels[lang].labanValues}</text>
+    <text x="572" y="153" class="stage-copy">{labels[lang].shape}: {lang === "es" ? "condición de regla" : "rule condition"}</text>
+
+    <rect x="300" y="174" width="512" height="134" rx="9" fill="#FFF4CC" stroke="#B88A00" stroke-opacity=".45" />
+    <text x="314" y="197" class="stage-heading">{labels[lang].fuzzy}</text>
+    <text x="642" y="197" class="diagram-note">{labels[lang].memberships}: L · M · H</text>
+    <path d="M314 207 H798" stroke="#B88A00" stroke-opacity=".3" />
+    <text x="314" y="232" class="rule-copy">IF (Shape is not M) AND (WeightEffort is H)</text>
+    <text x="314" y="255" class="rule-copy">THEN (fc1 is H) (fc2 is H) (I1 is H) (I2 is H)</text>
+    <text x="314" y="286" class="rule-weight">{lang === "es" ? "PESO DE REGLA" : "RULE WEIGHT"} · 0.7</text>
+
+    <path d="M828 184 H864" class="flow-line" />
+    <path d="M858 178 L866 184 L858 190" fill="none" stroke="#3A3D44" stroke-width="1.5" />
+
+    <rect x="872" y="64" width="304" height="232" rx="14" fill="#F7F6F2" stroke="#3A3D44" stroke-opacity=".3" />
+    <text x="890" y="91" class="diagram-heading">{labels[lang].outputs}</text>
+    <text x="890" y="116" class="output-label">{labels[lang].physicalGroup}</text>
+    <path d="M890 137 q8 -11 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="output-wave output-wave-teal" />
+    <text x="890" y="165" class="output-label">{labels[lang].effortGroup}</text>
+    <path d="M890 185 q8 11 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="output-wave output-wave-pink" />
+    <g class="output-parameters">
+      <rect x="890" y="205" width="62" height="25" rx="5" />
+      <rect x="960" y="205" width="62" height="25" rx="5" />
+      <rect x="1030" y="205" width="62" height="25" rx="5" />
+      <rect x="1100" y="205" width="62" height="25" rx="5" />
+      <text x="921" y="222" text-anchor="middle">fc1 · H</text>
+      <text x="991" y="222" text-anchor="middle">fc2 · H</text>
+      <text x="1061" y="222" text-anchor="middle">I1 · H</text>
+      <text x="1131" y="222" text-anchor="middle">I2 · H</text>
+    </g>
+    <path d="M1020 244 V255" stroke="#3A3D44" stroke-width="1.3" stroke-dasharray="3 4" />
+    <text x="1018" y="281" text-anchor="middle" class="sound-symbol" aria-hidden="true">♫</text>
+    <text x="1018" y="291" text-anchor="middle" class="diagram-note">{labels[lang].sound}</text>
+  </svg>
+  <svg
+    class="processing-diagram processing-diagram-mobile"
+    viewBox="0 0 400 980"
+    role="img"
+    aria-label={labels[lang].alt}
+    focusable="false"
+  >
+    <rect width="400" height="980" fill="#E9E6DD" />
+
+    <rect x="20" y="20" width="360" height="160" rx="14" fill="#F7F6F2" stroke="#3A3D44" stroke-opacity=".3" />
+    <text x="40" y="48" class="diagram-heading">{labels[lang].input}</text>
+    <text x="40" y="83" class="input-label">x</text>
+    <path d="M108 79 q8 -10 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-teal" />
+    <text x="40" y="111" class="input-label">y</text>
+    <path d="M108 107 q8 10 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-pink" />
+    <text x="40" y="139" class="input-label">{labels[lang].axisZ}</text>
+    <path d="M128 135 q8 -9 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-gold" />
+    <text x="40" y="167" class="input-label">{labels[lang].area}</text>
+    <path d="M108 163 q8 8 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="input-wave input-wave-ink" />
+
+    <path d="M200 180 V202" class="flow-line" />
+    <path d="M194 196 L200 204 L206 196" fill="none" stroke="#3A3D44" stroke-width="1.5" />
+
+    <rect x="20" y="210" width="360" height="420" rx="18" fill="#FFFFFF" stroke="#3A3D44" stroke-opacity=".28" />
+    <rect x="36" y="226" width="328" height="28" rx="7" fill="#16181D" />
+    <text x="48" y="245" class="screen-heading">{labels[lang].computer}</text>
+    <circle cx="346" cy="240" r="4" class="status-light" />
+
+    <rect x="36" y="268" width="328" height="72" rx="9" fill="#E3F3F0" stroke="#0E8C80" stroke-opacity=".35" />
+    <text x="50" y="289" class="stage-heading">{labels[lang].physical}</text>
+    <text x="50" y="313" class="stage-copy">{labels[lang].physicalValues}</text>
+    <text x="50" y="330" class="stage-copy">{labels[lang].physicalValues2}</text>
+
+    <rect x="36" y="350" width="328" height="72" rx="9" fill="#FBE6EE" stroke="#D6336C" stroke-opacity=".35" />
+    <text x="50" y="371" class="stage-heading">{labels[lang].laban}</text>
+    <text x="50" y="395" class="stage-copy">{labels[lang].labanValues}</text>
+    <text x="50" y="412" class="stage-copy">{labels[lang].shape}: {lang === "es" ? "condición de regla" : "rule condition"}</text>
+
+    <rect x="36" y="432" width="328" height="182" rx="9" fill="#FFF4CC" stroke="#B88A00" stroke-opacity=".45" />
+    <text x="50" y="456" class="stage-heading">{labels[lang].fuzzy}</text>
+    <text x="50" y="479" class="diagram-note">{labels[lang].memberships}: L · M · H</text>
+    <path d="M50 489 H350" stroke="#B88A00" stroke-opacity=".3" />
+    <text x="50" y="514" class="rule-copy">IF (Shape is not M) AND</text>
+    <text x="50" y="533" class="rule-copy">(WeightEffort is H)</text>
+    <text x="50" y="561" class="rule-copy">THEN fc1=H, fc2=H</text>
+    <text x="50" y="580" class="rule-copy">I1=H, I2=H</text>
+    <text x="50" y="602" class="rule-weight">{lang === "es" ? "PESO DE REGLA" : "RULE WEIGHT"} · 0.7</text>
+
+    <path d="M200 630 V650" class="flow-line" />
+    <path d="M194 644 L200 652 L206 644" fill="none" stroke="#3A3D44" stroke-width="1.5" />
+
+    <rect x="20" y="658" width="360" height="300" rx="14" fill="#F7F6F2" stroke="#3A3D44" stroke-opacity=".3" />
+    <text x="38" y="686" class="diagram-heading">{labels[lang].outputs}</text>
+    <text x="38" y="714" class="output-label">{labels[lang].physicalGroup}</text>
+    <path d="M38 735 q8 -11 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="output-wave output-wave-teal" />
+    <text x="38" y="765" class="output-label">{labels[lang].effortGroup}</text>
+    <path d="M38 786 q8 11 16 0 t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" class="output-wave output-wave-pink" />
+    <g class="output-parameters">
+      <rect x="36" y="808" width="76" height="27" rx="5" />
+      <rect x="120" y="808" width="76" height="27" rx="5" />
+      <rect x="204" y="808" width="76" height="27" rx="5" />
+      <rect x="288" y="808" width="76" height="27" rx="5" />
+      <text x="74" y="826" text-anchor="middle">fc1 · H</text>
+      <text x="158" y="826" text-anchor="middle">fc2 · H</text>
+      <text x="242" y="826" text-anchor="middle">I1 · H</text>
+      <text x="326" y="826" text-anchor="middle">I2 · H</text>
+    </g>
+    <path d="M200 844 V861" stroke="#3A3D44" stroke-width="1.3" stroke-dasharray="3 4" />
+    <text x="200" y="897" text-anchor="middle" class="sound-symbol" aria-hidden="true">♫</text>
+    <text x="200" y="924" text-anchor="middle" class="diagram-note">{labels[lang].sound}</text>
+  </svg>
+  <figcaption>{labels[lang].description}</figcaption>
+</figure>
+
+<style>
+  .arcontinuo-processing-demo {
+    margin: 1.5rem 0 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+  }
+
+  .arcontinuo-processing-demo .eyebrow {
+    margin: 1.25rem 1.25rem 0.4rem;
+  }
+
+  .arcontinuo-processing-demo h3 {
+    margin: 0 1.25rem 1rem;
+    font-size: 1.2rem;
+  }
+
+  .processing-diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #e9e6dd;
+  }
+
+  .processing-diagram-mobile {
+    display: none;
+  }
+
+  .diagram-heading,
+  .screen-heading,
+  .stage-heading,
+  .input-label,
+  .stage-copy,
+  .diagram-note,
+  .output-label,
+  .rule-copy,
+  .rule-weight,
+  .output-parameters text {
+    font-family: var(--font-mono);
+  }
+
+  .diagram-heading,
+  .screen-heading,
+  .stage-heading,
+  .rule-weight {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .diagram-heading,
+  .stage-heading,
+  .rule-weight {
+    fill: #3a3d44;
+  }
+
+  .screen-heading {
+    fill: #f7f6f2;
+  }
+
+  .input-label,
+  .stage-copy,
+  .output-label,
+  .rule-copy {
+    fill: #16181d;
+    font-size: 12px;
+  }
+
+  .input-label {
+    font-weight: 700;
+  }
+
+  .stage-copy {
+    font-size: 13px;
+  }
+
+  .diagram-note {
+    fill: #5a5d66;
+    font-size: 10px;
+  }
+
+  .output-label {
+    font-size: 10px;
+  }
+
+  .rule-copy {
+    font-size: 13px;
+  }
+
+  .rule-weight {
+    fill: #765600;
+    font-size: 10px;
+  }
+
+  .input-wave,
+  .output-wave {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 9 5;
+    animation: signal-flow 1.5s linear infinite;
+  }
+
+  .input-wave {
+    stroke-width: 1.8;
+  }
+
+  .input-wave-teal,
+  .output-wave-teal {
+    stroke: #0e8c80;
+  }
+
+  .input-wave-pink,
+  .output-wave-pink {
+    stroke: #d6336c;
+  }
+
+  .input-wave-gold {
+    stroke: #b88a00;
+  }
+
+  .input-wave-ink {
+    stroke: #3a3d44;
+  }
+
+  .flow-line {
+    fill: none;
+    stroke: #3a3d44;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+    animation: signal-flow 1.2s linear infinite;
+  }
+
+  .status-light {
+    fill: #0e8c80;
+    animation: status-pulse 1.6s ease-in-out infinite;
+  }
+
+  .output-parameters rect {
+    fill: #e3f3f0;
+    stroke: #0e8c80;
+    stroke-opacity: 0.45;
+  }
+
+  .output-parameters text {
+    fill: #0a6158;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .sound-symbol {
+    fill: #6a1b9a;
+    font-size: 25px;
+    font-weight: 700;
+  }
+
+  .arcontinuo-processing-demo figcaption {
+    padding: 0.9rem 1.25rem 1.1rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  @keyframes signal-flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
+  @keyframes status-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .input-wave,
+    .output-wave,
+    .flow-line,
+    .status-light {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .processing-diagram-desktop {
+      display: none;
+    }
+
+    .processing-diagram-mobile {
+      display: block;
+      max-width: 430px;
+      margin-inline: auto;
+    }
+  }
+</style>
