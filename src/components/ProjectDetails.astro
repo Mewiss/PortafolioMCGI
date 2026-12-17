@@ -20,6 +20,20 @@ const repositoryUrl = await getProjectRepositoryUrl(project.slug);
 
 <div class="detail-grid">
   <section class="detail-main">
+    {!project.figures?.length && (
+      project.image ? (
+        <figure class="project-detail-media">
+          <img src={getSitePath(project.image.src)} alt={project.image.alt[lang]} loading="lazy" decoding="async" />
+          <figcaption>{project.imageDescription[lang]}</figcaption>
+        </figure>
+      ) : (
+        <div class="media-note">
+          <span class="media-note-icon" aria-hidden="true">✳</span>
+          <p>{text.imagePending}</p>
+          <span class="media-description">{project.imageDescription[lang]}</span>
+        </div>
+      )
+    )}
     <div class="detail-block">
       <p class="eyebrow">{lang === "es" ? "CONTEXTO" : "CONTEXT"}</p>
       <h2>{lang === "es" ? "El desafío" : "The challenge"}</h2>
@@ -97,20 +111,6 @@ const repositoryUrl = await getProjectRepositoryUrl(project.slug);
       <a class="button button-primary repository-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
         {lang === "es" ? "Ver repositorio" : "View repository"} <span aria-hidden="true">↗</span>
       </a>
-    )}
-    {!project.figures?.length && (
-      project.image ? (
-        <figure class="project-detail-media">
-          <img src={getSitePath(project.image.src)} alt={project.image.alt[lang]} loading="lazy" decoding="async" />
-          <figcaption>{project.imageDescription[lang]}</figcaption>
-        </figure>
-      ) : (
-        <div class="media-note">
-          <span class="media-note-icon" aria-hidden="true">✳</span>
-          <p>{text.imagePending}</p>
-          <span class="media-description">{project.imageDescription[lang]}</span>
-        </div>
-      )
     )}
     <div class="detail-block">
       <p class="eyebrow">{text.methodsLabel.toUpperCase()}</p>
