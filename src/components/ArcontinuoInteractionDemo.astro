@@ -1,0 +1,106 @@
+---
+import { getSitePath, type Locale } from "../data/site";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const labels = {
+  es: {
+    eyebrow: "DEMO CONCEPTUAL",
+    title: "Fase de interacción",
+    alt: "Animación conceptual: tres dedos se detectan en una superficie, sus trayectorias se procesan en una FPGA y se convierten en señales de audio.",
+    description:
+      "Los dedos siguen trayectorias sobre una superficie multitáctil; la FPGA procesa sus movimientos y la salida corresponde a posiciones en el espacio cartesiano para cada dedo. Es una ilustración conceptual, no una captura ni una medición del prototipo.",
+  },
+  en: {
+    eyebrow: "CONCEPTUAL DEMO",
+    title: "Interaction phase",
+    alt: "Conceptual animation: three fingers are detected on a surface, their paths are processed by an FPGA, and converted into audio signals.",
+    description:
+      "Fingers follow paths across a multitouch surface; the FPGA processes their movements and the output is their positions in the cartesian plane. This is a conceptual illustration, not a recording or measurement from the prototype.",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+---
+
+<figure class="arcontinuo-demo">
+  <p class="eyebrow">{labels[lang].eyebrow}</p>
+  <h3>{labels[lang].title}</h3>
+  <img
+    class="arcontinuo-demo-motion"
+    src={getSitePath("/media/projects/deteccion-gestual-fpga-instrumentos-musicales/arcontinuo-interaction-demo.svg")}
+    alt={labels[lang].alt}
+    loading="lazy"
+    decoding="async"
+  />
+  <svg class="arcontinuo-demo-static" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+    <rect width="400" height="240" fill="#E9E6DD" />
+    <rect x="22" y="38" width="188" height="170" rx="14" fill="#F7F6F2" stroke="#3A3D44" stroke-opacity=".35" />
+    <path d="M70 160 C78 120 110 92 150 98 M110 182 C132 168 160 160 184 168 M62 80 C86 70 112 104 104 138" fill="none" stroke="#3A3D44" stroke-width="2" stroke-dasharray="4 5" opacity=".55" />
+    <circle cx="110" cy="122" r="8" fill="#0E8C80" />
+    <circle cx="150" cy="166" r="8" fill="#D6336C" />
+    <circle cx="88" cy="104" r="8" fill="#B88A00" />
+    <path d="M210 121 H236 M280 121 H294" stroke="#3A3D44" stroke-width="1.5" stroke-dasharray="3 4" />
+    <rect x="236" y="96" width="44" height="50" rx="7" fill="#16181D" />
+    <text x="258" y="125" text-anchor="middle" fill="#F7F6F2" font-family="monospace" font-size="9.5" font-weight="700">FPGA</text>
+    <rect x="294" y="56" width="92" height="130" rx="10" fill="#F7F6F2" stroke="#3A3D44" stroke-opacity=".2" />
+    <path d="M300 91 l5 -10 5 10 5 -10 5 10 5 -10 5 10 5 -10 5 10 5 -10 5 10 5 -10 5 10 5 -10 5 10 5 -10 5 10" fill="none" stroke="#0E8C80" stroke-width="2" />
+    <path d="M300 132 l5 -8 5 8 5 -8 5 8 5 -8 5 8 5 -8 5 8 5 -8 5 8 5 -8 5 8 5 -8 5 8 5 -8 5 8" fill="none" stroke="#D6336C" stroke-width="2" />
+    <path d="M300 166 q5 -12 10 0 t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#B88A00" stroke-width="2" />
+  </svg>
+  <figcaption>{labels[lang].description}</figcaption>
+</figure>
+
+<style>
+  .arcontinuo-demo {
+    margin: 1.5rem 0 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+  }
+
+  .arcontinuo-demo .eyebrow {
+    margin: 1.25rem 1.25rem 0.4rem;
+  }
+
+  .arcontinuo-demo h3 {
+    margin: 0 1.25rem 1rem;
+    font-size: 1.2rem;
+  }
+
+  .arcontinuo-demo-motion,
+  .arcontinuo-demo-static {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+  }
+
+  .arcontinuo-demo-motion {
+    height: auto;
+  }
+
+  .arcontinuo-demo-static {
+    display: none;
+    background: #e9e6dd;
+  }
+
+  .arcontinuo-demo figcaption {
+    padding: 0.9rem 1.25rem 1.1rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arcontinuo-demo-motion {
+      display: none;
+    }
+
+    .arcontinuo-demo-static {
+      display: block;
+      height: auto;
+    }
+  }
+</style>

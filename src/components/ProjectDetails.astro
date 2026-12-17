@@ -2,6 +2,7 @@
 import { getPublications } from "../data/publications";
 import { getProjectRepositoryUrl } from "../data/projectRepositories";
 import { getInterfaceText, getSitePath, type Locale, type Project } from "../data/site";
+import ArcontinuoInteractionDemo from "./ArcontinuoInteractionDemo.astro";
 
 interface Props {
   project: Project;
@@ -33,6 +34,9 @@ const repositoryUrl = await getProjectRepositoryUrl(project.slug);
       <p class="eyebrow">{text.roleLabel.toUpperCase()}</p>
       <h2>{lang === "es" ? "Mi contribución" : "My contribution"}</h2>
       <p>{project.contribution[lang]}</p>
+      {project.slug === "deteccion-gestual-fpga-instrumentos-musicales" && (
+        <ArcontinuoInteractionDemo lang={lang} />
+      )}
     </div>
     <div class="detail-block">
       <p class="eyebrow">{text.relevanceLabel.toUpperCase()}</p>
