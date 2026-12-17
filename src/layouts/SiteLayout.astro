@@ -50,7 +50,6 @@ const contactPath = home ? "#contact" : getSitePath(`/${lang}/contact/`);
       </a>
       <a class="header-contact" href={contactPath}>{text.nav.contact}</a>
     </header>
-    {lang === "en" && <p class="translation-note global-translation-note" role="note">{text.englishDraft}</p>}
     <main id="main">
       <slot />
     </main>

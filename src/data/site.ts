@@ -31,7 +31,6 @@ export const interfaceText: Record<
     openProjectDetails: string;
     closeProjectDetails: string;
     fullProjectPage: string;
-    englishDraft: string;
     backToProjects: string;
     projectType: { research: string; development: string; ongoing: string };
     homePageTitle: string;
@@ -69,7 +68,6 @@ export const interfaceText: Record<
     openProjectDetails: "Ver detalles del proyecto",
     closeProjectDetails: "Cerrar detalles del proyecto",
     fullProjectPage: "Abrir ficha completa",
-    englishDraft: "",
     backToProjects: "Volver a proyectos",
     projectType: { research: "Investigación", development: "Desarrollo", ongoing: "En curso" },
     homePageTitle: "Portafolio académico y técnico",
@@ -106,7 +104,6 @@ export const interfaceText: Record<
     openProjectDetails: "View project details",
     closeProjectDetails: "Close project details",
     fullProjectPage: "Open full project page",
-    englishDraft: "English copy is a draft and needs review before publication.",
     backToProjects: "Back to projects",
     projectType: { research: "Research", development: "Development", ongoing: "Ongoing" },
     homePageTitle: "Academic and technical portfolio",
