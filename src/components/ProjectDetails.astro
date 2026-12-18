@@ -4,6 +4,8 @@ import { getProjectRepositoryUrl } from "../data/projectRepositories";
 import { getInterfaceText, getSitePath, type Locale, type Project } from "../data/site";
 import ArcontinuoInteractionDemo from "./ArcontinuoInteractionDemo.astro";
 import ArcontinuoProcessingDemo from "./ArcontinuoProcessingDemo.astro";
+import ArcontinuoGestureDemo from "./ArcontinuoGestureDemo.astro";
+import ArcontinuoGestureDemo_v2 from "./ArcontinuoGestureDemo_v2.astro";
 
 interface Props {
   project: Project;
@@ -51,8 +53,7 @@ const repositoryUrl = await getProjectRepositoryUrl(project.slug);
       <p>{project.contribution[lang]}</p>
       {project.slug === "deteccion-gestual-fpga-instrumentos-musicales" && (
         <>
-          <ArcontinuoInteractionDemo lang={lang} />
-          <ArcontinuoProcessingDemo lang={lang} />
+          <ArcontinuoGestureDemo_v2 lang={lang} />
         </>
       )}
     </div>
